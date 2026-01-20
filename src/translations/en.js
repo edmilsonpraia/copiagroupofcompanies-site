@@ -1,0 +1,565 @@
+export const en = {
+  // Navigation
+  nav: {
+    home: "Home",
+    about: "About Us",
+    projects: "Projects",
+    sustainability: "Sustainability",
+    news: "News",
+    joshua: "Joshua",
+    careers: "Careers",
+    contact: "Contact",
+    ticket: "Ticket",
+  },
+
+  // Common
+  common: {
+    readMore: "Read more",
+    viewAll: "View all",
+    showLess: "Show less",
+    loading: "Loading...",
+    search: "Search",
+    submit: "Submit",
+    cancel: "Cancel",
+    delete: "Delete",
+    edit: "Edit",
+    save: "Save",
+    close: "Close",
+    back: "Back",
+    next: "Next",
+    previous: "Previous",
+    yes: "Yes",
+    no: "No",
+    or: "or",
+    and: "and",
+    learnMore: "Learn More",
+    viewMore: "View More",
+    seeAll: "See All",
+    company: "Company",
+    location: "Location",
+    date: "Date",
+    status: "Status",
+    type: "Type",
+    category: "Category",
+    description: "Description",
+    details: "Details",
+    information: "Information",
+    services: "Services",
+    team: "Team",
+    partners: "Partners",
+    clients: "Clients",
+  },
+
+  // Home Page
+  home: {
+    heroTitle: "Building the Future of Angola",
+    heroSubtitle: "Leadership in construction supervision and building technologies",
+    heroButton: "Discover Projects",
+    statsTitle: "Numbers that Make a Difference",
+    statsSubtitle: "Strategic data demonstrating the impact of our projects on Angola's development",
+    aboutTitle: "About",
+    aboutSubtitle: "Our History",
+    aboutDescription: "COPIA Group of Companies, S.A. is an Angolan business group, founded in 2015, headquartered in Talatona. Established as a national reference, the company operates with excellence in the Civil Works Supervision and Construction Technologies sector.",
+    strategicProject: "Strategic Project",
+    strategicDescription: "We lead the supervision consortium of the Caculo Cabaça hydroelectric project, one of the largest infrastructure works in Africa.",
+    knowHistory: "Learn about our journey",
+    servicesTitle: "Our Services",
+    servicesSubtitle: "Complete solutions for your project",
+    projectsTitle: "Featured Projects",
+    projectsSubtitle: "Discover some of our main projects",
+    ctaTitle: "Ready to Start?",
+    ctaSubtitle: "Contact us to learn more about our services",
+    ctaButton: "Contact Us",
+    watchVideo: "Watch Video",
+    ourMission: "Our Mission",
+    ourVision: "Our Vision",
+    ourValues: "Our Values",
+    yearsExperience: "Years of Experience",
+    projectsCompleted: "Completed Projects",
+    teamMembers: "Team Members",
+    satisfiedClients: "Satisfied Clients",
+    // Hero Slides
+    heroSlides: {
+      slide1: {
+        title: "Let's embrace the future together",
+        subtitle: "COPIA GROUP OF COMPANIES, S.A",
+        description: "Angolan business group, founded in 2015, established as a national reference in civil works supervision and construction technologies."
+      },
+      slide2: {
+        title: "Caculo Cabaça Hydroelectric Project",
+        subtitle: "2,172 MW INSTALLED CAPACITY",
+        description: "Leading the supervision consortium of the largest civil construction project in the country, ensuring quality and technical compliance."
+      },
+      slide3: {
+        title: "Excellence in Supervision",
+        subtitle: "AIBC CONSORTIUM",
+        description: "Consortium composed of four specialized companies, supervising large-scale projects with technical rigor and safety."
+      }
+    },
+    // Highlights/Stats
+    highlights: {
+      megawatts: {
+        text: "Megawatts - Caculo Cabaça",
+        description: "Installed capacity of the third stage of the middle section cascade of the Kwanza River"
+      },
+      completionYear: {
+        text: "Expected Completion Year",
+        description: "Expected completion date for the Hydroelectric Project"
+      },
+      foundingYear: {
+        text: "Year Founded",
+        description: "Start of COPIA Group of Companies activities"
+      },
+      damHeight: {
+        text: "Dam Height (m)",
+        description: "Height of the Caculo Cabaça dam structure"
+      }
+    },
+    // Values
+    values: {
+      resilience: {
+        title: "Resilience",
+        description: "Ability to overcome challenges and adapt to market changes."
+      },
+      innovation: {
+        title: "Innovation",
+        description: "Constant pursuit of creative solutions and advanced technologies."
+      },
+      excellence: {
+        title: "Excellence",
+        description: "Commitment to the highest standards of quality and performance."
+      },
+      transparency: {
+        title: "Transparency",
+        description: "Ethical conduct and clear communication in all operations."
+      },
+      sustainability: {
+        title: "Sustainability",
+        description: "Responsible development focused on the future of coming generations."
+      },
+      youngTalents: {
+        title: "Young Talents",
+        description: "Investment in the development and appreciation of the new generation."
+      }
+    },
+    // Services
+    services: {
+      supervision: {
+        title: "Project Supervision and Management",
+        description: "Supervision, monitoring and management of civil works and construction technologies, including strategic projects such as the Caculo Cabaça dam.",
+        features: ["Quality Control", "Technical Supervision", "Resource Management", "Progress Reports"]
+      },
+      topography: {
+        title: "Topography and Geosciences",
+        description: "Specialized services in topographic surveys, magnetometry and gravimetry for engineering projects.",
+        features: ["Topographic Survey", "Drilling Support", "GNSS Monitoring", "Geospatial Analysis"]
+      },
+      seismic: {
+        title: "Seismic and Data Acquisition",
+        description: "Quality control for onshore seismic acquisition, with supervision of technical and operational procedures.",
+        features: ["Pre-Acquisition Planning", "Daily Field Control", "Analysis and Reports", "Specialized QC"]
+      }
+    },
+    // Featured Projects
+    featuredProjects: {
+      caculo: {
+        title: "Caculo Cabaça Hydroelectric Project",
+        category: "Hydroelectric Energy",
+        description: "Third stage of the middle section cascade of the Kwanza River, located 19 km downstream of Laúca and 70 km upstream of Cambambe.",
+        status: "Under Construction",
+        highlights: ["Largest supervision project", "AIBC Consortium", "National Impact"]
+      },
+      aibc: {
+        title: "AIBC Consortium",
+        category: "Supervision",
+        description: "Leadership in the supervision consortium alongside international specialized companies.",
+        status: "Active",
+        highlights: ["International Partnership", "Quality Management", "Technical Supervision"]
+      },
+      dumbo: {
+        title: "Dumbo Operations Base",
+        category: "Infrastructure",
+        description: "Main operational base of the Caculo Cabaça Project, located in Dumbo village.",
+        status: "Operational",
+        highlights: ["Operations Center", "Technical Support", "Logistics Management"]
+      }
+    }
+  },
+
+  // About Page
+  about: {
+    title: "About Us",
+    subtitle: "Meet COPIA Group of Companies",
+    heroTitle: "Transforming the Future of Construction in Angola",
+    heroSubtitle: "With over a decade of experience, we are a reference in construction supervision and building technologies",
+    historyTitle: "Our History",
+    historySubtitle: "A journey of excellence and innovation",
+    historyDescription: "COPIA Group of Companies, S.A. is an Angolan business group, founded in 2015, headquartered in Talatona, Luanda. Over the years, it has established itself as a national reference in the Civil Works Supervision and Construction Technologies sector.",
+    missionTitle: "Mission",
+    missionDescription: "To provide excellent construction supervision and technical consulting services, contributing to Angola's sustainable development through quality projects.",
+    visionTitle: "Vision",
+    visionDescription: "To be recognized as the leading company in construction supervision and building technologies in Angola and the Southern Africa region.",
+    valuesTitle: "Values",
+    valuesDescription: "Excellence, Integrity, Innovation, Commitment and Sustainability are the pillars that guide all our actions.",
+    teamTitle: "Our Team",
+    teamSubtitle: "Dedicated and experienced professionals",
+    teamDescription: "We have a multidisciplinary team of engineers, technicians and specialists committed to excellence.",
+    leadershipTitle: "Leadership",
+    ceoTitle: "Chairman of the Board",
+    foundedIn: "Founded in",
+    headquarters: "Headquarters",
+    employees: "Employees",
+    excellence: "Excellence",
+    excellenceDesc: "Commitment to quality in all projects",
+    integrity: "Integrity",
+    integrityDesc: "Ethics and transparency in all relationships",
+    innovation: "Innovation",
+    innovationDesc: "Constant pursuit of innovative solutions",
+    commitment: "Commitment",
+    commitmentDesc: "Total dedication to our clients and partners",
+    sustainability: "Sustainability",
+    sustainabilityDesc: "Environmental and social responsibility",
+  },
+
+  // Projects Page
+  projects: {
+    title: "Projects",
+    subtitle: "Discover our projects",
+    heroTitle: "Our Projects",
+    heroSubtitle: "Works that transform Angola",
+    filterAll: "All",
+    filterOngoing: "Ongoing",
+    filterCompleted: "Completed",
+    filterPlanned: "Planned",
+    searchPlaceholder: "Search projects...",
+    noProjects: "No projects found",
+    viewProject: "View Project",
+    projectDetails: "Project Details",
+    location: "Location",
+    client: "Client",
+    startDate: "Start Date",
+    endDate: "Completion Date",
+    status: "Status",
+    capacity: "Capacity",
+    investment: "Investment",
+    scope: "Scope",
+    objectives: "Objectives",
+    challenges: "Challenges",
+    results: "Results",
+    gallery: "Gallery",
+    relatedProjects: "Related Projects",
+    ongoing: "Ongoing",
+    completed: "Completed",
+    planned: "Planned",
+  },
+
+  // Careers Page
+  careers: {
+    title: "Careers",
+    subtitle: "Join our team",
+    heroTitle: "Join Our Team",
+    heroSubtitle: "Build your future with us",
+    whyJoinUs: "Why Join Us?",
+    whyJoinUsDesc: "We offer a dynamic work environment, growth opportunities and challenging projects.",
+    openPositions: "Open Positions",
+    noOpenings: "No open positions at the moment",
+    checkBack: "Check back regularly for new opportunities",
+    applyNow: "Apply Now",
+    requirements: "Requirements",
+    responsibilities: "Responsibilities",
+    benefits: "Benefits",
+    jobType: "Job Type",
+    fullTime: "Full Time",
+    partTime: "Part Time",
+    contract: "Contract",
+    remote: "Remote",
+    onSite: "On-site",
+    hybrid: "Hybrid",
+    experience: "Experience",
+    education: "Education",
+    skills: "Skills",
+    applicationForm: "Application Form",
+    personalInfo: "Personal Information",
+    firstName: "First Name",
+    lastName: "Last Name",
+    email: "Email",
+    phone: "Phone",
+    address: "Address",
+    city: "City",
+    qualifications: "Qualifications",
+    institution: "Institution",
+    graduationYear: "Graduation Year",
+    additionalCourses: "Additional Training",
+    workExperience: "Work Experience",
+    currentCompany: "Current Company",
+    currentPosition: "Current Position",
+    yearsExperience: "Years of Experience",
+    achievements: "Achievements",
+    documents: "Documents",
+    resume: "Resume (CV)",
+    coverLetter: "Cover Letter",
+    certificates: "Certificates",
+    additionalInfo: "Additional Information",
+    availability: "Availability",
+    expectedSalary: "Expected Salary",
+    submitApplication: "Submit Application",
+    applicationSuccess: "Application submitted successfully!",
+    applicationError: "Error submitting application. Please try again.",
+    growthOpportunities: "Growth Opportunities",
+    competitiveSalary: "Competitive Salary",
+    healthInsurance: "Health Insurance",
+    trainingPrograms: "Training Programs",
+    teamEnvironment: "Team Environment",
+    challengingProjects: "Challenging Projects",
+  },
+
+  // Contact Page
+  contact: {
+    title: "Contact",
+    subtitle: "Get in Touch",
+    heroTitle: "Contact Us",
+    heroSubtitle: "We're here to help",
+    formTitle: "Send us a Message",
+    nameLabel: "Full Name",
+    namePlaceholder: "Your full name",
+    emailLabel: "Email",
+    emailPlaceholder: "your@email.com",
+    phoneLabel: "Phone",
+    phonePlaceholder: "+244 9XX XXX XXX",
+    subjectLabel: "Subject",
+    subjectPlaceholder: "Message subject",
+    messageLabel: "Message",
+    messagePlaceholder: "Write your message...",
+    sendButton: "Send Message",
+    sending: "Sending...",
+    successMessage: "Your message was sent successfully! We'll get back to you soon.",
+    errorMessage: "Error sending message. Please try again.",
+    errorRequired: "This field is required",
+    errorEmail: "Invalid email",
+    errorPhone: "Invalid phone number",
+    infoTitle: "Contact Information",
+    address: "Address",
+    addressValue: "Estaleiro Imbondeiro, Distrito Urbano da Samba - Luanda Sul, Gleba GU22 - Zona ZR2B Talatona - Luanda, Angola",
+    phone: "Phone",
+    phoneValue: "+244 942 051 114",
+    email: "Email",
+    emailValue: "info@cgc-angola.com",
+    workingHours: "Working Hours",
+    workingHoursValue: "Monday to Friday: 8:00 AM - 5:00 PM",
+    findUs: "Find Us",
+    socialMedia: "Social Media",
+    // Contact Info Cards
+    contactInfo: {
+      office: {
+        title: "Office",
+        details: "Estaleiro Imbondeiro, Distrito Urbano da Samba - Luanda Sul, Gleba GU22 - Zona ZR2B Talatona - Luanda, Angola."
+      },
+      phone: {
+        title: "Phone"
+      },
+      email: {
+        title: "Email"
+      },
+      hours: {
+        title: "Hours",
+        weekdays: "Monday - Friday: 8am to 5pm",
+        saturday: "Saturday: 8am to 12pm"
+      }
+    }
+  },
+
+  // Sustainability Page
+  sustainability: {
+    title: "Sustainability",
+    subtitle: "Commitment to the Future",
+    heroTitle: "Sustainability and Responsibility",
+    heroSubtitle: "Building a sustainable future for Angola",
+    environmentTitle: "Environment",
+    environmentDesc: "We implement responsible environmental practices in all our projects",
+    socialTitle: "Social Responsibility",
+    socialDesc: "We contribute to the development of the communities where we operate",
+    governanceTitle: "Governance",
+    governanceDesc: "We maintain the highest standards of ethics and transparency",
+    initiativesTitle: "Our Initiatives",
+    initiativesSubtitle: "Concrete actions for a better future",
+    impactTitle: "Our Impact",
+    impactSubtitle: "Results that make a difference",
+    treesPlanted: "Trees Planted",
+    communitiesSupported: "Communities Supported",
+    wasteReduced: "Waste Reduced",
+    energySaved: "Energy Saved",
+  },
+
+  // News Page
+  news: {
+    title: "News",
+    subtitle: "Latest Updates",
+    heroTitle: "News and Updates",
+    heroSubtitle: "Stay up to date with COPIA Group's latest news",
+    filterAll: "All",
+    filterCompany: "Company",
+    filterProjects: "Projects",
+    filterEvents: "Events",
+    searchPlaceholder: "Search news...",
+    noNews: "No news found",
+    readMore: "Read More",
+    publishedOn: "Published on",
+    author: "Author",
+    category: "Category",
+    share: "Share",
+    relatedNews: "Related News",
+    latestNews: "Latest News",
+    featuredNews: "Featured News",
+  },
+
+  // Ticket Page
+  ticket: {
+    title: "Support Ticket",
+    subtitle: "Open a Ticket",
+    heroTitle: "Need Help?",
+    heroSubtitle: "Open a ticket and we'll get back to you",
+    formTitle: "New Ticket",
+    titleLabel: "Title",
+    titlePlaceholder: "Brief description of the issue",
+    descriptionLabel: "Description",
+    descriptionPlaceholder: "Describe your issue in detail...",
+    categoryLabel: "Category",
+    categoryPlaceholder: "Select a category",
+    priorityLabel: "Priority",
+    priorityLow: "Low",
+    priorityMedium: "Medium",
+    priorityHigh: "High",
+    priorityUrgent: "Urgent",
+    projectLabel: "Related Project",
+    projectPlaceholder: "Select a project (optional)",
+    attachmentLabel: "Attachments",
+    attachmentDesc: "Add relevant images or documents",
+    submitTicket: "Submit Ticket",
+    submitting: "Submitting...",
+    successMessage: "Ticket created successfully! We'll get back to you soon.",
+    errorMessage: "Error creating ticket. Please try again.",
+    ticketNumber: "Ticket Number",
+    categories: {
+      technical: "Technical Support",
+      billing: "Billing",
+      general: "General Questions",
+      project: "Projects",
+      other: "Other",
+    },
+  },
+
+  // Posts/Feed
+  feed: {
+    title: "Latest Posts",
+    subtitle: "Follow our latest news, projects and activities.",
+    badge: "News",
+    viewAllPosts: "View All Posts",
+    noPostText: "Post without text",
+    photo: "photo",
+    photos: "photos",
+    justNow: "Just now",
+    minuteAgo: "{count} minute ago",
+    minutesAgo: "{count} minutes ago",
+    hourAgo: "{count} hour ago",
+    hoursAgo: "{count} hours ago",
+    dayAgo: "{count} day ago",
+    daysAgo: "{count} days ago",
+  },
+
+  // Footer
+  footer: {
+    description: "Leading Angolan business group in civil works supervision and construction technologies.",
+    quickLinks: "Quick Links",
+    resources: "Resources",
+    documentation: "Documentation",
+    announcements: "Announcements",
+    reports: "Reports",
+    helpCenter: "Help Center",
+    contact: "Contact",
+    newsletter: "Receive Our News",
+    newsletterDesc: "Subscribe to receive updates about our projects and initiatives",
+    newsletterPlaceholder: "Your email address",
+    subscribe: "Subscribe",
+    rights: "All rights reserved.",
+    followUs: "Follow us",
+    privacyPolicy: "Privacy Policy",
+    termsOfUse: "Terms of Use",
+    company: "Company",
+  },
+
+  // Admin
+  admin: {
+    panelTitle: "Admin Panel",
+    restricted: "Restricted area - Enter password",
+    password: "Password",
+    passwordPlaceholder: "Enter password",
+    enter: "Enter",
+    verifying: "Verifying...",
+    wrongPassword: "Incorrect password. Try again.",
+    dashboard: "Dashboard",
+    createPost: "Create Post",
+    managePosts: "Manage Posts",
+    logout: "Logout",
+    viewSite: "View Site",
+    welcome: "Welcome to the admin panel",
+    totalPosts: "Total Posts",
+    images: "Images",
+    videos: "Videos",
+    storage: "Storage",
+    used: "used",
+    quickActions: "Quick Actions",
+    recentPosts: "Recent Posts",
+    viewAll: "View all",
+    noPostsYet: "No posts yet",
+    startCreating: "Start creating posts to appear on your site.",
+    createFirstPost: "Create First Post",
+    newPost: "Create New Post",
+    newPostDesc: "Share photos, videos and text with visitors",
+    postText: "Post Text",
+    writeSomething: "Write something...",
+    characters: "characters",
+    imagesLabel: "Images",
+    addImages: "Click to add images",
+    imageFormats: "JPEG, PNG, GIF or WebP (max 5MB each)",
+    videoYoutube: "Video (YouTube or Vimeo)",
+    validUrl: "Valid URL",
+    invalidUrl: "Invalid video URL. Use YouTube or Vimeo links.",
+    preview: "Preview",
+    hide: "Hide",
+    publish: "Publish",
+    publishing: "Publishing...",
+    postCreated: "Post created successfully! Redirecting...",
+    previewTitle: "Preview",
+    addContent: "Add content to see the preview",
+    addTextOrMedia: "Add text, images or a video.",
+    manageTitle: "Manage Posts",
+    totalPublications: "total posts",
+    searchPosts: "Search posts...",
+    noResults: "No results",
+    tryOtherTerms: "Try searching with different terms.",
+    noPosts: "No posts",
+    startCreatingPosts: "Start creating posts to appear here.",
+    createPublication: "Create Post",
+    deletePost: "Delete Post?",
+    deleteWarning: "This action cannot be undone. The post will be permanently removed.",
+    deleting: "Deleting...",
+    image: "image",
+    video: "video",
+    storageAlmostFull: "Storage Almost Full",
+    storageWarning: "Local storage is at {percentage}% capacity. Consider deleting some old posts.",
+    publishPhotosVideos: "Publish photos, videos and text",
+    viewDeletePosts: "View and delete posts",
+    cgcAdmin: "CGC Admin",
+    adminPanel: "Admin Panel",
+    copiaGroupCompanies: "Copia Group of Companies",
+  },
+
+  // Languages
+  languages: {
+    pt: "Português",
+    en: "English",
+    selectLanguage: "Select language",
+  },
+};
+
+export default en;

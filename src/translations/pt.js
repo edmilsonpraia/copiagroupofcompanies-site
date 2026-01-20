@@ -1,0 +1,565 @@
+export const pt = {
+  // Navigation
+  nav: {
+    home: "Home",
+    about: "Sobre Nós",
+    projects: "Projectos",
+    sustainability: "Sustentabilidade",
+    news: "Notícias",
+    joshua: "Joshua",
+    careers: "Carreiras",
+    contact: "Contacto",
+    ticket: "Ticket",
+  },
+
+  // Common
+  common: {
+    readMore: "Ler mais",
+    viewAll: "Ver todos",
+    showLess: "Mostrar menos",
+    loading: "A carregar...",
+    search: "Pesquisar",
+    submit: "Enviar",
+    cancel: "Cancelar",
+    delete: "Eliminar",
+    edit: "Editar",
+    save: "Guardar",
+    close: "Fechar",
+    back: "Voltar",
+    next: "Próximo",
+    previous: "Anterior",
+    yes: "Sim",
+    no: "Não",
+    or: "ou",
+    and: "e",
+    learnMore: "Saiba Mais",
+    viewMore: "Ver Mais",
+    seeAll: "Ver Todos",
+    company: "Empresa",
+    location: "Localização",
+    date: "Data",
+    status: "Estado",
+    type: "Tipo",
+    category: "Categoria",
+    description: "Descrição",
+    details: "Detalhes",
+    information: "Informação",
+    services: "Serviços",
+    team: "Equipa",
+    partners: "Parceiros",
+    clients: "Clientes",
+  },
+
+  // Home Page
+  home: {
+    heroTitle: "Construindo o Futuro de Angola",
+    heroSubtitle: "Liderança em fiscalização de obras e tecnologias de construção",
+    heroButton: "Conheça os Projectos",
+    statsTitle: "Números que Fazem a Diferença",
+    statsSubtitle: "Dados estratégicos que demonstram o impacto dos nossos projectos no desenvolvimento de Angola",
+    aboutTitle: "Sobre a",
+    aboutSubtitle: "Nossa História",
+    aboutDescription: "A COPIA Group of Companies, S.A. é um grupo empresarial de direito angolano, fundado em 2015, com sede em Talatona. Consolidada como uma referência nacional, a empresa atua com excelência no setor da Fiscalização de Obras Civis e Tecnologias de Construção.",
+    strategicProject: "Projecto Estratégico",
+    strategicDescription: "Lideramos o consórcio de fiscalização do aproveitamento hidroelétrico de Caculo Cabaça, uma das maiores obras de infraestrutura da África.",
+    knowHistory: "Conheça nossa trajetória",
+    servicesTitle: "Nossos Serviços",
+    servicesSubtitle: "Soluções completas para o seu projecto",
+    projectsTitle: "Projectos em Destaque",
+    projectsSubtitle: "Conheça alguns dos nossos principais projectos",
+    ctaTitle: "Pronto para Começar?",
+    ctaSubtitle: "Entre em contacto connosco para saber mais sobre os nossos serviços",
+    ctaButton: "Fale Connosco",
+    watchVideo: "Assistir Vídeo",
+    ourMission: "Nossa Missão",
+    ourVision: "Nossa Visão",
+    ourValues: "Nossos Valores",
+    yearsExperience: "Anos de Experiência",
+    projectsCompleted: "Projectos Concluídos",
+    teamMembers: "Membros da Equipa",
+    satisfiedClients: "Clientes Satisfeitos",
+    // Hero Slides
+    heroSlides: {
+      slide1: {
+        title: "Let's embrace the future together",
+        subtitle: "COPIA GROUP OF COMPANIES, S.A",
+        description: "Grupo empresarial de direito angolano, fundado em 2015, consolidado como referência nacional em fiscalização de obras civis e tecnologias de construção."
+      },
+      slide2: {
+        title: "Aproveitamento Hidroelétrico de Caculo Cabaça",
+        subtitle: "2.172 MW DE CAPACIDADE INSTALADA",
+        description: "Liderando o consórcio de fiscalização da maior obra de construção civil em curso no país, garantindo qualidade e conformidade técnica."
+      },
+      slide3: {
+        title: "Excelência em Fiscalização",
+        subtitle: "AIBC CONSORTIUM",
+        description: "Consórcio composto por quatro empresas especializadas, supervisionando obras de grande dimensão com rigor técnico e segurança."
+      }
+    },
+    // Highlights/Stats
+    highlights: {
+      megawatts: {
+        text: "Megawatts - Caculo Cabaça",
+        description: "Capacidade instalada do terceiro escalão da cascata do troço médio do rio Kwanza"
+      },
+      completionYear: {
+        text: "Ano de Conclusão Previsto",
+        description: "Data prevista para conclusão do Aproveitamento Hidroelétrico"
+      },
+      foundingYear: {
+        text: "Ano de Fundação",
+        description: "Início das atividades da COPIA Group of Companies"
+      },
+      damHeight: {
+        text: "Altura da Barragem (m)",
+        description: "Altura da estrutura da barragem de Caculo Cabaça"
+      }
+    },
+    // Values
+    values: {
+      resilience: {
+        title: "Resiliência",
+        description: "Capacidade de superar desafios e adaptar-se às mudanças do mercado."
+      },
+      innovation: {
+        title: "Inovação",
+        description: "Busca constante por soluções criativas e tecnologias avançadas."
+      },
+      excellence: {
+        title: "Excelência",
+        description: "Compromisso com os mais altos padrões de qualidade e desempenho."
+      },
+      transparency: {
+        title: "Transparência",
+        description: "Conduta ética e comunicação clara em todas as operações."
+      },
+      sustainability: {
+        title: "Sustentabilidade",
+        description: "Desenvolvimento responsável com foco no futuro das próximas gerações."
+      },
+      youngTalents: {
+        title: "Jovens Talentos",
+        description: "Investimento no desenvolvimento e valorização da nova geração."
+      }
+    },
+    // Services
+    services: {
+      supervision: {
+        title: "Fiscalização e Gestão de Projectos",
+        description: "Supervisão, monitoramento e gestão de obras civis e tecnologias de construção, incluindo projectos estratégicos como a barragem Caculo Cabaça.",
+        features: ["Controle de Qualidade", "Supervisão Técnica", "Gestão de Recursos", "Relatórios de Progresso"]
+      },
+      topography: {
+        title: "Topografia e Geociências",
+        description: "Serviços especializados em levantamentos topográficos, magnetometria e gravimetria para projectos de engenharia.",
+        features: ["Levantamento Topográfico", "Apoio à Perfuração", "Monitoramento GNSS", "Análise Geoespacial"]
+      },
+      seismic: {
+        title: "Sísmica e Aquisição de Dados",
+        description: "Controle de qualidade para aquisição sísmica onshore, com supervisão de procedimentos técnicos e operacionais.",
+        features: ["Planejamento Pré-Aquisição", "Controle Diário de Campo", "Análise e Relatórios", "QC Especializado"]
+      }
+    },
+    // Featured Projects
+    featuredProjects: {
+      caculo: {
+        title: "Aproveitamento Hidroelétrico de Caculo Cabaça",
+        category: "Energia Hidrelétrica",
+        description: "Terceiro escalão da cascata do troço médio do rio Kwanza, localizado 19 km a jusante de Laúca e 70 km a montante de Cambambe.",
+        status: "Em Construção",
+        highlights: ["Maior projectos em fiscalização", "Consórcio AIBC", "Impacto Nacional"]
+      },
+      aibc: {
+        title: "Consórcio AIBC",
+        category: "Fiscalização",
+        description: "Liderança no consórcio de fiscalização junto a empresas internacionais especializadas.",
+        status: "Ativo",
+        highlights: ["Parceria Internacional", "Gestão de Qualidade", "Supervisão Técnica"]
+      },
+      dumbo: {
+        title: "Base de Operações Dumbo",
+        category: "Infraestrutura",
+        description: "Base operacional principal do Projecto Caculo Cabaça, situada na vila do Dumbo.",
+        status: "Operacional",
+        highlights: ["Centro de Operações", "Suporte Técnico", "Gestão Logística"]
+      }
+    }
+  },
+
+  // About Page
+  about: {
+    title: "Sobre Nós",
+    subtitle: "Conheça a COPIA Group of Companies",
+    heroTitle: "Transformando o Futuro da Construção em Angola",
+    heroSubtitle: "Com mais de uma década de experiência, somos referência em fiscalização de obras e tecnologias de construção",
+    historyTitle: "Nossa História",
+    historySubtitle: "Uma trajetória de excelência e inovação",
+    historyDescription: "A COPIA Group of Companies, S.A. é um grupo empresarial de direito angolano, fundado em 2015, com sede em Talatona, Luanda. Ao longo dos anos, consolidou-se como uma referência nacional no setor da Fiscalização de Obras Civis e Tecnologias de Construção.",
+    missionTitle: "Missão",
+    missionDescription: "Prestar serviços de excelência em fiscalização de obras e consultoria técnica, contribuindo para o desenvolvimento sustentável de Angola através de projectos de qualidade.",
+    visionTitle: "Visão",
+    visionDescription: "Ser reconhecida como a empresa líder em fiscalização de obras e tecnologias de construção em Angola e na região da África Austral.",
+    valuesTitle: "Valores",
+    valuesDescription: "Excelência, Integridade, Inovação, Compromisso e Sustentabilidade são os pilares que guiam todas as nossas ações.",
+    teamTitle: "Nossa Equipa",
+    teamSubtitle: "Profissionais dedicados e experientes",
+    teamDescription: "Contamos com uma equipa multidisciplinar de engenheiros, técnicos e especialistas comprometidos com a excelência.",
+    leadershipTitle: "Liderança",
+    ceoTitle: "Presidente do Conselho de Administração",
+    foundedIn: "Fundada em",
+    headquarters: "Sede",
+    employees: "Colaboradores",
+    excellence: "Excelência",
+    excellenceDesc: "Compromisso com a qualidade em todos os projectos",
+    integrity: "Integridade",
+    integrityDesc: "Ética e transparência em todas as relações",
+    innovation: "Inovação",
+    innovationDesc: "Busca constante por soluções inovadoras",
+    commitment: "Compromisso",
+    commitmentDesc: "Dedicação total aos nossos clientes e parceiros",
+    sustainability: "Sustentabilidade",
+    sustainabilityDesc: "Responsabilidade ambiental e social",
+  },
+
+  // Projects Page
+  projects: {
+    title: "Projectos",
+    subtitle: "Conheça os nossos projectos",
+    heroTitle: "Nossos Projectos",
+    heroSubtitle: "Obras que transformam Angola",
+    filterAll: "Todos",
+    filterOngoing: "Em Curso",
+    filterCompleted: "Concluídos",
+    filterPlanned: "Planeados",
+    searchPlaceholder: "Pesquisar projectos...",
+    noProjects: "Nenhum projecto encontrado",
+    viewProject: "Ver Projecto",
+    projectDetails: "Detalhes do Projecto",
+    location: "Localização",
+    client: "Cliente",
+    startDate: "Data de Início",
+    endDate: "Data de Conclusão",
+    status: "Estado",
+    capacity: "Capacidade",
+    investment: "Investimento",
+    scope: "Âmbito",
+    objectives: "Objectivos",
+    challenges: "Desafios",
+    results: "Resultados",
+    gallery: "Galeria",
+    relatedProjects: "Projectos Relacionados",
+    ongoing: "Em Curso",
+    completed: "Concluído",
+    planned: "Planeado",
+  },
+
+  // Careers Page
+  careers: {
+    title: "Carreiras",
+    subtitle: "Junte-se à nossa equipa",
+    heroTitle: "Faça Parte da Nossa Equipa",
+    heroSubtitle: "Construa o seu futuro connosco",
+    whyJoinUs: "Porquê Juntar-se a Nós?",
+    whyJoinUsDesc: "Oferecemos um ambiente de trabalho dinâmico, oportunidades de crescimento e projectos desafiadores.",
+    openPositions: "Vagas Abertas",
+    noOpenings: "Não há vagas abertas de momento",
+    checkBack: "Consulte regularmente para novas oportunidades",
+    applyNow: "Candidatar-se",
+    requirements: "Requisitos",
+    responsibilities: "Responsabilidades",
+    benefits: "Benefícios",
+    jobType: "Tipo de Contrato",
+    fullTime: "Tempo Inteiro",
+    partTime: "Part-Time",
+    contract: "Contrato",
+    remote: "Remoto",
+    onSite: "Presencial",
+    hybrid: "Híbrido",
+    experience: "Experiência",
+    education: "Formação",
+    skills: "Competências",
+    applicationForm: "Formulário de Candidatura",
+    personalInfo: "Informações Pessoais",
+    firstName: "Primeiro Nome",
+    lastName: "Apelido",
+    email: "Email",
+    phone: "Telefone",
+    address: "Morada",
+    city: "Cidade",
+    qualifications: "Qualificações",
+    institution: "Instituição",
+    graduationYear: "Ano de Conclusão",
+    additionalCourses: "Formação Adicional",
+    workExperience: "Experiência Profissional",
+    currentCompany: "Empresa Actual",
+    currentPosition: "Cargo Actual",
+    yearsExperience: "Anos de Experiência",
+    achievements: "Realizações",
+    documents: "Documentos",
+    resume: "Currículo (CV)",
+    coverLetter: "Carta de Motivação",
+    certificates: "Certificados",
+    additionalInfo: "Informações Adicionais",
+    availability: "Disponibilidade",
+    expectedSalary: "Expectativa Salarial",
+    submitApplication: "Submeter Candidatura",
+    applicationSuccess: "Candidatura enviada com sucesso!",
+    applicationError: "Erro ao enviar candidatura. Tente novamente.",
+    growthOpportunities: "Oportunidades de Crescimento",
+    competitiveSalary: "Salário Competitivo",
+    healthInsurance: "Seguro de Saúde",
+    trainingPrograms: "Programas de Formação",
+    teamEnvironment: "Ambiente de Equipa",
+    challengingProjects: "Projectos Desafiadores",
+  },
+
+  // Contact Page
+  contact: {
+    title: "Contacto",
+    subtitle: "Entre em Contacto",
+    heroTitle: "Fale Connosco",
+    heroSubtitle: "Estamos disponíveis para ajudar",
+    formTitle: "Envie-nos uma Mensagem",
+    nameLabel: "Nome Completo",
+    namePlaceholder: "Seu nome completo",
+    emailLabel: "Email",
+    emailPlaceholder: "seu@email.com",
+    phoneLabel: "Telefone",
+    phonePlaceholder: "+244 9XX XXX XXX",
+    subjectLabel: "Assunto",
+    subjectPlaceholder: "Assunto da mensagem",
+    messageLabel: "Mensagem",
+    messagePlaceholder: "Escreva a sua mensagem...",
+    sendButton: "Enviar Mensagem",
+    sending: "A enviar...",
+    successMessage: "Sua mensagem foi enviada com sucesso! Entraremos em contacto em breve.",
+    errorMessage: "Erro ao enviar mensagem. Tente novamente.",
+    errorRequired: "Este campo é obrigatório",
+    errorEmail: "Email inválido",
+    errorPhone: "Telefone inválido",
+    infoTitle: "Informações de Contacto",
+    address: "Endereço",
+    addressValue: "Estaleiro Imbondeiro, Distrito Urbano da Samba - Luanda Sul, Gleba GU22 - Zona ZR2B Talatona - Luanda, Angola",
+    phone: "Telefone",
+    phoneValue: "+244 942 051 114",
+    email: "Email",
+    emailValue: "info@cgc-angola.com",
+    workingHours: "Horário de Funcionamento",
+    workingHoursValue: "Segunda a Sexta: 8h00 - 17h00",
+    findUs: "Encontre-nos",
+    socialMedia: "Redes Sociais",
+    // Contact Info Cards
+    contactInfo: {
+      office: {
+        title: "Escritório",
+        details: "Estaleiro Imbondeiro, Distrito Urbano da Samba - Luanda Sul, Gleba GU22 - Zona ZR2B Talatona - Luanda, Angola."
+      },
+      phone: {
+        title: "Telefone"
+      },
+      email: {
+        title: "Email"
+      },
+      hours: {
+        title: "Horário",
+        weekdays: "Segunda - Sexta: 8h às 17h",
+        saturday: "Sábado: 8h às 12h"
+      }
+    }
+  },
+
+  // Sustainability Page
+  sustainability: {
+    title: "Sustentabilidade",
+    subtitle: "Compromisso com o Futuro",
+    heroTitle: "Sustentabilidade e Responsabilidade",
+    heroSubtitle: "Construindo um futuro sustentável para Angola",
+    environmentTitle: "Meio Ambiente",
+    environmentDesc: "Implementamos práticas ambientais responsáveis em todos os nossos projectos",
+    socialTitle: "Responsabilidade Social",
+    socialDesc: "Contribuímos para o desenvolvimento das comunidades onde actuamos",
+    governanceTitle: "Governança",
+    governanceDesc: "Mantemos os mais altos padrões de ética e transparência",
+    initiativesTitle: "Nossas Iniciativas",
+    initiativesSubtitle: "Acções concretas para um futuro melhor",
+    impactTitle: "Nosso Impacto",
+    impactSubtitle: "Resultados que fazem a diferença",
+    treesPlanted: "Árvores Plantadas",
+    communitiesSupported: "Comunidades Apoiadas",
+    wasteReduced: "Resíduos Reduzidos",
+    energySaved: "Energia Poupada",
+  },
+
+  // News Page
+  news: {
+    title: "Notícias",
+    subtitle: "Últimas Novidades",
+    heroTitle: "Notícias e Actualizações",
+    heroSubtitle: "Fique a par das últimas novidades da COPIA Group",
+    filterAll: "Todas",
+    filterCompany: "Empresa",
+    filterProjects: "Projectos",
+    filterEvents: "Eventos",
+    searchPlaceholder: "Pesquisar notícias...",
+    noNews: "Nenhuma notícia encontrada",
+    readMore: "Ler Mais",
+    publishedOn: "Publicado em",
+    author: "Autor",
+    category: "Categoria",
+    share: "Partilhar",
+    relatedNews: "Notícias Relacionadas",
+    latestNews: "Últimas Notícias",
+    featuredNews: "Notícias em Destaque",
+  },
+
+  // Ticket Page
+  ticket: {
+    title: "Ticket de Suporte",
+    subtitle: "Abra um Ticket",
+    heroTitle: "Precisa de Ajuda?",
+    heroSubtitle: "Abra um ticket e entraremos em contacto",
+    formTitle: "Novo Ticket",
+    titleLabel: "Título",
+    titlePlaceholder: "Breve descrição do problema",
+    descriptionLabel: "Descrição",
+    descriptionPlaceholder: "Descreva detalhadamente o seu problema...",
+    categoryLabel: "Categoria",
+    categoryPlaceholder: "Selecione uma categoria",
+    priorityLabel: "Prioridade",
+    priorityLow: "Baixa",
+    priorityMedium: "Média",
+    priorityHigh: "Alta",
+    priorityUrgent: "Urgente",
+    projectLabel: "Projecto Relacionado",
+    projectPlaceholder: "Selecione um projecto (opcional)",
+    attachmentLabel: "Anexos",
+    attachmentDesc: "Adicione imagens ou documentos relevantes",
+    submitTicket: "Submeter Ticket",
+    submitting: "A submeter...",
+    successMessage: "Ticket criado com sucesso! Entraremos em contacto em breve.",
+    errorMessage: "Erro ao criar ticket. Tente novamente.",
+    ticketNumber: "Número do Ticket",
+    categories: {
+      technical: "Suporte Técnico",
+      billing: "Facturação",
+      general: "Questões Gerais",
+      project: "Projectos",
+      other: "Outro",
+    },
+  },
+
+  // Posts/Feed
+  feed: {
+    title: "Últimas Publicações",
+    subtitle: "Acompanhe as nossas últimas novidades, projectos e actividades.",
+    badge: "Novidades",
+    viewAllPosts: "Ver Todas as Publicações",
+    noPostText: "Post sem texto",
+    photo: "foto",
+    photos: "fotos",
+    justNow: "Agora mesmo",
+    minuteAgo: "Há {count} minuto",
+    minutesAgo: "Há {count} minutos",
+    hourAgo: "Há {count} hora",
+    hoursAgo: "Há {count} horas",
+    dayAgo: "Há {count} dia",
+    daysAgo: "Há {count} dias",
+  },
+
+  // Footer
+  footer: {
+    description: "Grupo empresarial angolano líder em fiscalização de obras civis e tecnologias de construção.",
+    quickLinks: "Links Rápidos",
+    resources: "Recursos",
+    documentation: "Documentação",
+    announcements: "Comunicados",
+    reports: "Relatórios",
+    helpCenter: "Centro de Ajuda",
+    contact: "Contacto",
+    newsletter: "Receba Nossas Novidades",
+    newsletterDesc: "Inscreva-se para receber actualizações sobre nossos projectos e iniciativas",
+    newsletterPlaceholder: "Seu endereço de e-mail",
+    subscribe: "Inscrever-se",
+    rights: "Todos os direitos reservados.",
+    followUs: "Siga-nos",
+    privacyPolicy: "Política de Privacidade",
+    termsOfUse: "Termos de Uso",
+    company: "Empresas",
+  },
+
+  // Admin
+  admin: {
+    panelTitle: "Painel Admin",
+    restricted: "Área restrita - Introduza a senha",
+    password: "Senha",
+    passwordPlaceholder: "Introduza a senha",
+    enter: "Entrar",
+    verifying: "A verificar...",
+    wrongPassword: "Senha incorreta. Tente novamente.",
+    dashboard: "Dashboard",
+    createPost: "Criar Post",
+    managePosts: "Gerir Posts",
+    logout: "Sair",
+    viewSite: "Ver Site",
+    welcome: "Bem-vindo ao painel administrativo",
+    totalPosts: "Total de Posts",
+    images: "Imagens",
+    videos: "Vídeos",
+    storage: "Armazenamento",
+    used: "usado",
+    quickActions: "Ações Rápidas",
+    recentPosts: "Posts Recentes",
+    viewAll: "Ver todos",
+    noPostsYet: "Nenhum post ainda",
+    startCreating: "Comece a criar posts para aparecerem no seu site.",
+    createFirstPost: "Criar Primeiro Post",
+    newPost: "Criar Nova Publicação",
+    newPostDesc: "Partilhe fotos, vídeos e texto com os visitantes",
+    postText: "Texto da Publicação",
+    writeSomething: "Escreva algo...",
+    characters: "caracteres",
+    imagesLabel: "Imagens",
+    addImages: "Clique para adicionar imagens",
+    imageFormats: "JPEG, PNG, GIF ou WebP (máx. 5MB cada)",
+    videoYoutube: "Vídeo (YouTube ou Vimeo)",
+    validUrl: "URL válida",
+    invalidUrl: "URL de vídeo inválida. Use links do YouTube ou Vimeo.",
+    preview: "Pré-visualizar",
+    hide: "Ocultar",
+    publish: "Publicar",
+    publishing: "A publicar...",
+    postCreated: "Post criado com sucesso! A redirecionar...",
+    previewTitle: "Pré-visualização",
+    addContent: "Adicione conteúdo para ver a pré-visualização",
+    addTextOrMedia: "Adicione texto, imagens ou um vídeo.",
+    manageTitle: "Gerir Publicações",
+    totalPublications: "publicações no total",
+    searchPosts: "Pesquisar publicações...",
+    noResults: "Nenhum resultado",
+    tryOtherTerms: "Tente pesquisar com outros termos.",
+    noPosts: "Nenhuma publicação",
+    startCreatingPosts: "Comece a criar publicações para aparecerem aqui.",
+    createPublication: "Criar Publicação",
+    deletePost: "Eliminar Publicação?",
+    deleteWarning: "Esta ação não pode ser desfeita. A publicação será permanentemente removida.",
+    deleting: "A eliminar...",
+    image: "imagem",
+    video: "vídeo",
+    storageAlmostFull: "Armazenamento Quase Cheio",
+    storageWarning: "O armazenamento local está a {percentage}% da capacidade. Considere eliminar alguns posts antigos.",
+    publishPhotosVideos: "Publique fotos, vídeos e texto",
+    viewDeletePosts: "Ver e eliminar publicações",
+    cgcAdmin: "CGC Admin",
+    adminPanel: "Painel Administrativo",
+    copiaGroupCompanies: "Copia Group of Companies",
+  },
+
+  // Languages
+  languages: {
+    pt: "Português",
+    en: "English",
+    selectLanguage: "Selecionar idioma",
+  },
+};
+
+export default pt;
