@@ -14,9 +14,13 @@ const AdminLogin = () => {
 
   // Redirect if already authenticated
   useEffect(() => {
-    if (isAuthenticated()) {
-      navigate('/cgc-admin/dashboard');
-    }
+    const checkAuth = async () => {
+      const authenticated = await isAuthenticated();
+      if (authenticated) {
+        navigate('/cgc-admin/dashboard');
+      }
+    };
+    checkAuth();
   }, [navigate]);
 
   const handleSubmit = async (e) => {
@@ -24,16 +28,20 @@ const AdminLogin = () => {
     setError('');
     setIsLoading(true);
 
-    // Small delay for UX
-    setTimeout(() => {
-      if (login(password)) {
+    try {
+      const success = await login(password);
+      if (success) {
         navigate('/cgc-admin/dashboard');
       } else {
         setError(t.admin.wrongPassword);
         setPassword('');
       }
+    } catch (error) {
+      setError(t.admin.wrongPassword);
+      setPassword('');
+    } finally {
       setIsLoading(false);
-    }, 500);
+    }
   };
 
   return (

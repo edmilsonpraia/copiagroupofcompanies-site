@@ -15,6 +15,7 @@ import carousel4 from "../assets/Home/847A1258.jpg"
 
 
 import { Link, useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 // Hook para animações de scroll
 const useScrollAnimation = () => {
@@ -94,6 +95,7 @@ const Projects = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const projectsPerPage = 6;
     const navigate = useNavigate();
+    const { t } = useLanguage();
 
     // Simulação de carregamento
     useEffect(() => {
@@ -103,90 +105,17 @@ const Projects = () => {
     }, []);
 
     const categories = [
-        { id: 'all', name: 'Todos', icon: <Eye className="w-4 h-4" /> },
-        { id: 'energy', name: 'Energia', icon: <Zap className="w-4 h-4" /> },
-        { id: 'supervision', name: 'Fiscalização', icon: <CheckCircle className="w-4 h-4" /> }
+        { id: 'all', name: t.projects.filterAll, icon: <Eye className="w-4 h-4" /> },
+        { id: 'energy', name: t.projects.filterEnergy, icon: <Zap className="w-4 h-4" /> },
+        { id: 'supervision', name: t.projects.filterSupervision, icon: <CheckCircle className="w-4 h-4" /> }
     ];
 
-    const projects = [
-        {
-            id: 1,
-            title: 'Aproveitamento Hidroelétrico de Caculo Cabaça',
-            category: 'energy',
-            location: 'Cuanza Norte e Cuanza Sul',
-            year: '2027',
-            capacity: '2.172 MW',
-            description: 'Terceiro escalão da cascata do troço médio do rio Kwanza, localizado 19 km a jusante de Laúca e 70 km a montante de Cambambe. Uma das maiores obras de infraestrutura energética de Angola.',
-            details: [
-                '2.172 Megawatts de capacidade instalada',
-                'Altura da barragem: 130 metros',
-                '440 milhões de metros cúbicos de água',
-                'Localizado 19KM a jusante de Laúca',
-                'Impacto nacional na matriz energética'
-            ],
-            image: carousel1,
-            featured: true,
-            status: 'Em Construção',
-            highlights: ['Maior projectos em fiscalização', 'Consórcio AIBC', 'Impacto Nacional']
-        },
-        {
-            id: 2,
-            title: 'Consórcio AIBC - Fiscalização Especializada',
-            category: 'supervision',
-            location: 'Angola',
-            year: '2023',
-            description: 'Liderança no consórcio de fiscalização composto por quatro empresas especializadas (Angostar, Intertechne, Baran Group e COPIA Group), supervisionando a maior obra de construção civil do país.',
-            details: [
-                'Consórcio de 4 empresas internacionais',
-                'Fiscalização de obras civis de grande porte',
-                'Supervisão técnica especializada',
-                'Gestão de qualidade e segurança',
-                'Parceria com empresas internacionais'
-            ],
-            image: AINBC,
-            featured: true,
-            status: 'Ativo',
-            highlights: ['Parceria Internacional', 'Gestão de Qualidade', 'Supervisão Técnica']
-        },
-        {
-            id: 3,
-            title: 'Controle de Qualidade Sísmica Onshore',
-            category: 'supervision',
-            location: 'Angola',
-            year: '2024',
-            description: 'Supervisão de procedimentos técnicos, operacionais e de segurança em campanhas sísmicas terrestres, garantindo rigor técnico na aquisição de dados geofísicos.',
-            details: [
-                'Planejamento pré-aquisição de dados',
-                'Controle diário de campo',
-                'Análise e relatórios técnicos',
-                'Supervisão de equipamentos sísmicos',
-                'Garantia de qualidade dos dados'
-            ],
-            image: sustentability2,
-            featured: false,
-            status: 'Ativo',
-            highlights: ['QC Especializado', 'Dados Geofísicos', 'Supervisão Técnica']
-        },
-        {
-            id: 4,
-            title: 'Serviços de Topografia e Geociências',
-            category: 'supervision',
-            location: 'Angola',
-            year: '2024',
-            description: 'Levantamentos topográficos, magnetometria e gravimetria para projectos de engenharia energética e geológica, com tecnologia de precisão.',
-            details: [
-                'Levantamentos topográficos de precisão',
-                'Magnetometria aérea e terrestre',
-                'Gravimetria e análise geoespacial',
-                'Apoio à perfuração de poços',
-                'Monitoramento GNSS contínuo'
-            ],
-            image: topografia,
-            featured: false,
-            status: 'Operacional',
-            highlights: ['Tecnologia Avançada', 'Precisão Técnica', 'Análise Geoespacial']
-        }
-    ];
+    // Map translated data with images
+    const projects = t.projects.projectsData.map((project, index) => ({
+        ...project,
+        image: [carousel1, AINBC, sustentability2, topografia][index],
+        featured: index < 2
+    }));
 
     // Filtering projects
     const filteredProjects = projects.filter(project => {
@@ -242,7 +171,7 @@ const Projects = () => {
                 <div className="absolute inset-0">
                     <img
                         src={banner}
-                        alt="Projectos CGC"
+                        alt={t.projects.title}
                         className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/60" />
@@ -253,17 +182,17 @@ const Projects = () => {
                         <div className="max-w-3xl">
                             <AnimatedSection animation="fadeInUp" delay={0.2}>
                                 <div className="inline-block px-4 py-2 bg-[#dc9859]/90 text-white text-sm font-medium rounded-full mb-3 backdrop-blur-sm">
-                                    Nosso Portfólio
+                                    {t.projects.ourPortfolio}
                                 </div>
                             </AnimatedSection>
                             <AnimatedSection animation="fadeInUp" delay={0.4}>
                                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                                    Projectos que <span className="text-[#dc9859]">transformam</span> Angola
+                                    {t.projects.transformAngola}
                                 </h1>
                             </AnimatedSection>
                             <AnimatedSection animation="fadeInUp" delay={0.6}>
                                 <p className="text-lg text-gray-200 max-w-2xl mb-6">
-                                    Conheça os projectos estratégicos que estão impulsionando o desenvolvimento energético e infraestrutural de Angola através de fiscalização especializada e tecnologia avançada.
+                                    {t.projects.portfolioDescription}
                                 </p>
                             </AnimatedSection>
                             <AnimatedSection animation="fadeInUp" delay={0.8}>
@@ -275,11 +204,11 @@ const Projects = () => {
                                         }}
                                         className="px-6 py-3 bg-[#dc9859] text-white font-semibold rounded-lg hover:bg-[#b37a47] transition-colors flex items-center gap-2 group"
                                     >
-                                        <span>Ver Projectos</span>
+                                        <span>{t.projects.viewProjects}</span>
                                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </button>
                                     <button onClick={() => navigate("/about")} className="px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-colors">
-                                        Sobre Nós
+                                        {t.projects.aboutUs}
                                     </button>
                                 </div>
                             </AnimatedSection>
@@ -296,9 +225,9 @@ const Projects = () => {
             <section className="bg-white border-b border-gray-200 py-16">
                 <div className="container mx-auto px-4 md:px-8">
                     <AnimatedSection animation="fadeInUp" className="text-center mb-12">
-                        <h2 className="text-3xl font-bold text-gray-900 mb-4">Impacto dos Nossos Projectos</h2>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.projects.impactTitle}</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">
-                            Números que demonstram nosso compromisso com o desenvolvimento de Angola
+                            {t.projects.impactSubtitle}
                         </p>
                     </AnimatedSection>
                     
@@ -308,7 +237,7 @@ const Projects = () => {
                                 <Zap className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">2.172</h3>
-                            <p className="text-gray-600">Megawatts de capacidade</p>
+                            <p className="text-gray-600">{t.projects.megawattsCapacity}</p>
                         </AnimatedSection>
                         
                         <AnimatedSection animation="scaleIn" delay={0.2} className="text-center p-6 hover:shadow-lg transition-all rounded-xl group">
@@ -316,7 +245,7 @@ const Projects = () => {
                                 <CheckCircle className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">4+</h3>
-                            <p className="text-gray-600">Projectos especializados</p>
+                            <p className="text-gray-600">{t.projects.specializedProjects}</p>
                         </AnimatedSection>
                         
                         <AnimatedSection animation="scaleIn" delay={0.3} className="text-center p-6 hover:shadow-lg transition-all rounded-xl group">
@@ -324,7 +253,7 @@ const Projects = () => {
                                 <Building2 className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">130M</h3>
-                            <p className="text-gray-600">Altura da barragem</p>
+                            <p className="text-gray-600">{t.projects.damHeight}</p>
                         </AnimatedSection>
                         
                         <AnimatedSection animation="scaleIn" delay={0.4} className="text-center p-6 hover:shadow-lg transition-all rounded-xl group">
@@ -332,7 +261,7 @@ const Projects = () => {
                                 <Award className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">2027</h3>
-                            <p className="text-gray-600">Ano de conclusão</p>
+                            <p className="text-gray-600">{t.projects.completionYear}</p>
                         </AnimatedSection>
                     </div>
                 </div>
@@ -366,7 +295,7 @@ const Projects = () => {
                         <div className="relative w-full md:w-64">
                             <input
                                 type="text"
-                                placeholder="Buscar Projectos..."
+                                placeholder={t.projects.searchPlaceholder}
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 className="pl-10 pr-4 py-2 border rounded-lg w-full bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#dc9859]/30 focus:border-[#dc9859] transition-all"
@@ -384,7 +313,7 @@ const Projects = () => {
                     <AnimatedSection animation="fadeInUp" className="mb-16">
                         <div className="flex items-center gap-2 mb-6">
                             <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                            <h2 className="text-2xl font-bold text-gray-900">Projecto Estratégico</h2>
+                            <h2 className="text-2xl font-bold text-gray-900">{t.projects.strategicProject}</h2>
                         </div>
                         
                         <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500">
@@ -392,17 +321,17 @@ const Projects = () => {
                                 <div className="relative h-64 md:h-full overflow-hidden">
                                     <img
                                         src={carousel1}
-                                        alt="Caculo Cabaça"
+                                        alt={t.projects.projectsData[0].title}
                                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                                     />
                                     <div className="absolute top-4 left-4">
                                         <span className="px-3 py-1 bg-[#dc9859] text-white text-xs font-semibold rounded-full">
-                                            Projecto Destaque
+                                            {t.projects.featuredProject}
                                         </span>
                                     </div>
                                     <div className="absolute top-4 right-4">
                                         <span className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-xs font-medium rounded-full">
-                                            Em Construção
+                                            {t.projects.underConstruction}
                                         </span>
                                     </div>
                                 </div>
@@ -411,32 +340,24 @@ const Projects = () => {
                                         <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                                             <span className="flex items-center gap-1">
                                                 <MapPin className="w-4 h-4" />
-                                                <span>Cuanza Norte e Cuanza Sul</span>
+                                                <span>{projects[0].location}</span>
                                             </span>
                                             <span className="flex items-center gap-1">
                                                 <Calendar className="w-4 h-4" />
-                                                <span>2027</span>
+                                                <span>{projects[0].year}</span>
                                             </span>
                                         </div>
-                                        <h3 className="text-2xl font-bold mb-4 text-gray-900">Aproveitamento Hidroelétrico de Caculo Cabaça</h3>
+                                        <h3 className="text-2xl font-bold mb-4 text-gray-900">{projects[0].title}</h3>
                                         <p className="text-gray-600 mb-6 leading-relaxed">
-                                            Terceiro escalão da cascata do troço médio do rio Kwanza, com 2.172 MW de capacidade instalada. 
-                                            Este projectos revolucionário transformará a matriz energética de Angola, proporcionando energia limpa 
-                                            e renovável para milhões de angolanos.
+                                            {projects[0].description}
                                         </p>
                                         <ul className="space-y-3 mb-6">
-                                            <li className="flex items-start gap-2 text-sm text-gray-600">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-[#dc9859] mt-2 flex-shrink-0" />
-                                                <span>2.172 Megawatts de capacidade instalada</span>
-                                            </li>
-                                            <li className="flex items-start gap-2 text-sm text-gray-600">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-[#dc9859] mt-2 flex-shrink-0" />
-                                                <span>Altura da barragem: 130 metros</span>
-                                            </li>
-                                            <li className="flex items-start gap-2 text-sm text-gray-600">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-[#dc9859] mt-2 flex-shrink-0" />
-                                                <span>440 milhões de metros cúbicos de água</span>
-                                            </li>
+                                            {projects[0].details.slice(0, 3).map((detail, idx) => (
+                                                <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#dc9859] mt-2 flex-shrink-0" />
+                                                    <span>{detail}</span>
+                                                </li>
+                                            ))}
                                         </ul>
                                         
                                         <div className="flex flex-wrap gap-2 mb-6">
@@ -448,7 +369,7 @@ const Projects = () => {
                                         </div>
                                     </div>
                                     <Link to="/projects/1" className="inline-flex items-center gap-2 text-[#dc9859] font-semibold hover:text-[#b37a47] transition-colors group">
-                                        <span>Ver detalhes completos</span>
+                                        <span>{t.projects.viewFullDetails}</span>
                                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                     </Link>
                                 </div>
@@ -463,13 +384,13 @@ const Projects = () => {
                         <div className="flex items-center gap-2">
                             <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
                             <h2 className="text-2xl font-bold text-gray-900">
-                                {activeFilter === 'all' ? 'Nosso Portfólio' : 
-                                 activeFilter === 'energy' ? 'Projectos de Energia' :
-                                 activeFilter === 'supervision' ? 'Projectos de Fiscalização' : 'Projectos'}
+                                {activeFilter === 'all' ? t.projects.ourPortfolio :
+                                 activeFilter === 'energy' ? `${t.projects.title} - ${t.projects.filterEnergy}` :
+                                 activeFilter === 'supervision' ? `${t.projects.title} - ${t.projects.filterSupervision}` : t.projects.title}
                             </h2>
                         </div>
                         <div className="text-sm text-gray-500">
-                            {filteredProjects.length} projectos{filteredProjects.length !== 1 ? 's' : ''} encontrado{filteredProjects.length !== 1 ? 's' : ''}
+                            {filteredProjects.length} {t.projects.projectsFound}
                         </div>
                     </div>
                 </AnimatedSection>
@@ -495,8 +416,8 @@ const Projects = () => {
                                                         <span className="text-sm">{project.location}</span>
                                                     </div>
                                                     <span className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white text-xs">
-                                                        {project.category === 'energy' ? 'Energia' : 
-                                                         project.category === 'supervision' ? 'Fiscalização' : ''}
+                                                        {project.category === 'energy' ? t.projects.filterEnergy :
+                                                         project.category === 'supervision' ? t.projects.filterSupervision : ''}
                                                     </span>
                                                 </div>
                                             </div>
@@ -545,7 +466,7 @@ const Projects = () => {
                                         <div className="px-6 pb-6 pt-2">
                                             <div className="flex justify-between items-center">
                                                 <span className="text-[#dc9859] font-semibold text-sm group-hover:underline">
-                                                    Ver detalhes
+                                                    {t.projects.viewDetails}
                                                 </span>
                                                 <ArrowRight className="w-4 h-4 text-[#dc9859] group-hover:translate-x-1 transition-transform" />
                                             </div>
@@ -559,8 +480,8 @@ const Projects = () => {
                             <div className="text-gray-400 mb-4">
                                 <Search className="w-16 h-16 mx-auto mb-4" />
                             </div>
-                            <h3 className="text-xl font-semibold text-gray-600 mb-2">Nenhum projectos encontrado</h3>
-                            <p className="text-gray-500">Tente ajustar os filtros ou termo de busca.</p>
+                            <h3 className="text-xl font-semibold text-gray-600 mb-2">{t.projects.noProjects}</h3>
+                            <p className="text-gray-500">{t.projects.adjustFilters}</p>
                         </AnimatedSection>
                     )}
                 </div>
@@ -610,26 +531,26 @@ const Projects = () => {
                 <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
                     <AnimatedSection animation="fadeInUp" className="max-w-3xl mx-auto">
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                            Let's embrace the future together
+                            {t.projects.ctaTitle}
                         </h2>
                         <p className="text-xl text-white/90 mb-10 leading-relaxed">
-                            Entre em contacto para descobrir como podemos colaborar em projectos que impulsionam o desenvolvimento sustentável de Angola
+                            {t.projects.ctaDescription}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <button 
-                                onClick={() => navigate("/contact")} 
+                            <button
+                                onClick={() => navigate("/contact")}
                                 className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-colors group"
                             >
                                 <span className="flex items-center justify-center gap-2">
-                                    Fale Conosco
+                                    {t.projects.contactUs}
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </span>
                             </button>
-                            <button 
+                            <button
                                 onClick={() => navigate("/about")}
                                 className="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-colors"
                             >
-                                Conheça Nossa História
+                                {t.projects.discoverProjects}
                             </button>
                         </div>
                     </AnimatedSection>

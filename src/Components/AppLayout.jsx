@@ -3,7 +3,6 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import logo from "../assets/LOGO CGC 2.png";
 import { FacebookIcon, Instagram, Linkedin } from "lucide-react";
 import { FaTiktok } from "react-icons/fa";
-import gsaLogo from "../assets/gsaLogo.webp";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -674,30 +673,6 @@ const AppLayout = () => {
                 Cookies
               </Link>
             </div>
-
-            {/* Enhanced GSA Link */}
-            <a
-              href="https://gsaplatform.co/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group transition-transform duration-300 hover:scale-105"
-            >
-              <div className="px-3 py-1.5 rounded-full bg-gray-800/80 hover:bg-gray-700/90 transition-all border border-gray-700 hover:border-gray-600 shadow-sm hover:shadow flex items-center gap-2">
-                <div className="text-gray-400 group-hover:text-gray-300 text-xs flex items-center">
-                  <span>By</span>
-                </div>
-                <div className="flex items-center gap-1 pl-1 border-l border-gray-600">
-                  <img
-                    src={gsaLogo}
-                    alt="GSA Platform"
-                    className="h-3 w-auto object-contain"
-                  />
-                  <span className="text-xs font-medium text-white group-hover:text-[#fff] transition-colors tracking-wide">
-                    GSAPLATFORM
-                  </span>
-                </div>
-              </div>
-            </a>
           </div>
         </div>
       </footer>

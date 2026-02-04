@@ -1,6 +1,5 @@
 import Helio from "../assets/team/HelioNelumba.jpg";
 import Lisandra from "../assets/team/LisandraFrancisco.jpg";
-import Yolene from "../assets/team/YoleneMAnuel.jpg";
 import CEO from "../assets/pcaFoto.jpg";
 
 export const team = [
@@ -34,73 +33,8 @@ export const team = [
     },
   },
   {
-    name: "Yolene Soraia da Silva Kitumba Manuel",
-    role: "Administradora Executiva",
-    image: Yolene,
-    biography: {
-      paragraph1: (
-        <>
-          Yolene Soraia da Silva Kitumba Manuel é Administradora Executiva da
-          CGC, S.A., com actuação destacada nas{" "}
-          <span className="font-semibold">
-            {" "}
-            áreas de gestão financeira, contabilidade e planeamento estratégico.
-          </span>{" "}
-          Licenciada em Gestão e Administração de Empresas, com especialização
-          em Contabilidade e Fiscalidade, pela Faculdade de Ciências Jurídicas e
-          Sociais da Universidade Metodista de Angola, Yolene possui uma
-          trajectória profissional consolidada em grandes instituições nacionais
-          e multinacionais.
-        </>
-      ),
-      paragraph2: (
-        <>
-          Entre 2012 e 2015, integrou a PricewaterhouseCoopers (Angola),
-          Limitada como{" "}
-          <span className="font-semibold"> consultora fiscal e BPO.</span> De
-          2015 a 2020, foi{" "}
-          <span className="font-semibold">
-            {" "}
-            coordenadora contábil-fiscal e de património na Contidis, Lda.
-          </span>
-          , assumindo depois, entre 2020 e 2022, o cargo de{" "}
-          <span className="font-semibold">
-            {" "}
-            directora adjunta de contabilidade, fiscalidade e contas a pagar na
-            Refriango – Indústria e Comércio Geral, Lda.
-          </span>
-        </>
-      ),
-      paragraph3: (
-        <>
-          É{" "}
-          <span className="font-semibold">
-            contabilista certificada pela OCPCA
-          </span>{" "}
-          desde 2020 e, antes de integrar os quadros da CGC, S.A., actuou como
-          consultora no Copia Group of Companies entre 2022 e 2023.
-        </>
-      ),
-      paragraph4: (
-        <>
-          Com{" "}
-          <span className="font-semibold">
-            {" "}
-            mais de 3 anos de experiência no sector,
-          </span>{" "}
-          dedica-se actualmente ao{" "}
-          <span className="font-semibold">
-            controlo e planeamento da gestão financeira,
-          </span>{" "}
-          contribuindo directamente para a sustentabilidade económica e a
-          eficiência administrativa da organização.
-        </>
-      ),
-    },
-  },
-  {
     name: "Lisandra Patrícia da Silva Francisco",
-    role: "Administradora P/Consórcio AIBC",
+    role: "Administradora Executiva",
     image: Lisandra,
     biography: {
       paragraph1: (

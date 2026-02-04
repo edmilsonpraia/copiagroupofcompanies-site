@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
 import { Calendar, Image as ImageIcon, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import VideoEmbed from './VideoEmbed';
+import BlockRenderer from './BlockRenderer';
+import { getAllPostImages } from '../../utils/markdownParser';
 import { useLanguage } from '../../context/LanguageContext';
 
 const PostCard = ({ post }) => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [lightboxImages, setLightboxImages] = useState([]);
   const [expanded, setExpanded] = useState(false);
   const { t, language } = useLanguage();
 
   const { text, media, createdAt } = post;
-  const images = media?.images || [];
+  const legacyImages = media?.images || [];
   const video = media?.video;
+  const hasBlocks = post.contentBlocks && post.contentBlocks.length > 0;
+  const allImages = getAllPostImages(post);
 
   // Format date with translation
   const formatDate = (dateString) => {
@@ -34,16 +39,23 @@ const PostCard = ({ post }) => {
     });
   };
 
-  // Open lightbox
-  const openLightbox = (index) => {
+  // Open lightbox - accepts images array and starting index
+  const openLightbox = (images, index) => {
+    setLightboxImages(images);
     setLightboxIndex(index);
     setLightboxOpen(true);
     document.body.style.overflow = 'hidden';
   };
 
+  // Legacy lightbox open (for non-block posts)
+  const openLegacyLightbox = (index) => {
+    openLightbox(legacyImages, index);
+  };
+
   // Close lightbox
   const closeLightbox = () => {
     setLightboxOpen(false);
+    setLightboxImages([]);
     document.body.style.overflow = '';
   };
 
@@ -51,13 +63,13 @@ const PostCard = ({ post }) => {
   const navigateLightbox = (direction) => {
     setLightboxIndex((prev) => {
       if (direction === 'prev') {
-        return prev === 0 ? images.length - 1 : prev - 1;
+        return prev === 0 ? lightboxImages.length - 1 : prev - 1;
       }
-      return prev === images.length - 1 ? 0 : prev + 1;
+      return prev === lightboxImages.length - 1 ? 0 : prev + 1;
     });
   };
 
-  // Truncate text
+  // Truncate text (legacy mode only)
   const maxLength = 300;
   const shouldTruncate = text && text.length > maxLength;
   const displayText = shouldTruncate && !expanded
@@ -83,71 +95,80 @@ const PostCard = ({ post }) => {
           </div>
         </div>
 
-        {/* Text Content */}
-        {text && (
-          <div className="px-4 pb-3">
-            <p className="text-gray-800 whitespace-pre-wrap leading-relaxed">
-              {displayText}
-            </p>
-            {shouldTruncate && (
-              <button
-                onClick={() => setExpanded(!expanded)}
-                className="text-[#dc9859] hover:text-[#c88847] text-sm font-medium mt-1"
-              >
-                {expanded ? t.common.showLess : t.common.readMore}
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Image Gallery */}
-        {images.length > 0 && (
-          <div className={`grid gap-0.5 ${
-            images.length === 1 ? 'grid-cols-1' :
-            images.length === 2 ? 'grid-cols-2' :
-            images.length === 3 ? 'grid-cols-2' :
-            'grid-cols-2'
-          }`}>
-            {images.slice(0, 4).map((img, index) => (
-              <div
-                key={img.id || index}
-                className={`relative cursor-pointer overflow-hidden ${
-                  images.length === 3 && index === 0 ? 'col-span-2' : ''
-                } ${images.length === 1 ? 'aspect-[16/9]' : 'aspect-square'}`}
-                onClick={() => openLightbox(index)}
-              >
-                <img
-                  src={img.data}
-                  alt=""
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
-                {/* Overlay for additional images */}
-                {images.length > 4 && index === 3 && (
-                  <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                    <span className="text-white text-2xl font-bold">
-                      +{images.length - 4}
-                    </span>
-                  </div>
+        {hasBlocks ? (
+          /* Block-based rendering */
+          post.contentBlocks.map((block) => (
+            <BlockRenderer key={block.id} block={block} onImageClick={openLightbox} />
+          ))
+        ) : (
+          /* Legacy rendering */
+          <>
+            {/* Text Content */}
+            {text && (
+              <div className="px-4 pb-3">
+                <p className="text-gray-800 whitespace-pre-wrap leading-relaxed">
+                  {displayText}
+                </p>
+                {shouldTruncate && (
+                  <button
+                    onClick={() => setExpanded(!expanded)}
+                    className="text-[#dc9859] hover:text-[#c88847] text-sm font-medium mt-1"
+                  >
+                    {expanded ? t.common.showLess : t.common.readMore}
+                  </button>
                 )}
               </div>
-            ))}
-          </div>
-        )}
+            )}
 
-        {/* Video */}
-        {video && (
-          <div className="px-0">
-            <VideoEmbed video={video} />
-          </div>
+            {/* Image Gallery */}
+            {legacyImages.length > 0 && (
+              <div className={`grid gap-0.5 ${
+                legacyImages.length === 1 ? 'grid-cols-1' :
+                legacyImages.length === 2 ? 'grid-cols-2' :
+                legacyImages.length === 3 ? 'grid-cols-2' :
+                'grid-cols-2'
+              }`}>
+                {legacyImages.slice(0, 4).map((img, index) => (
+                  <div
+                    key={img.id || index}
+                    className={`relative cursor-pointer overflow-hidden ${
+                      legacyImages.length === 3 && index === 0 ? 'col-span-2' : ''
+                    } ${legacyImages.length === 1 ? 'aspect-[16/9]' : 'aspect-square'}`}
+                    onClick={() => openLegacyLightbox(index)}
+                  >
+                    <img
+                      src={img.data}
+                      alt=""
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    />
+                    {legacyImages.length > 4 && index === 3 && (
+                      <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                        <span className="text-white text-2xl font-bold">
+                          +{legacyImages.length - 4}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Video */}
+            {video && (
+              <div className="px-0">
+                <VideoEmbed video={video} />
+              </div>
+            )}
+          </>
         )}
 
         {/* Footer */}
         <div className="px-4 py-3 border-t border-gray-50">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            {images.length > 0 && (
+            {allImages.length > 0 && (
               <span className="flex items-center gap-1">
                 <ImageIcon className="w-3.5 h-3.5" />
-                {images.length} {images.length === 1 ? t.feed.photo : t.feed.photos}
+                {allImages.length} {allImages.length === 1 ? t.feed.photo : t.feed.photos}
               </span>
             )}
           </div>
@@ -155,7 +176,7 @@ const PostCard = ({ post }) => {
       </article>
 
       {/* Lightbox */}
-      {lightboxOpen && images.length > 0 && (
+      {lightboxOpen && lightboxImages.length > 0 && (
         <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center">
           {/* Close button */}
           <button
@@ -167,11 +188,11 @@ const PostCard = ({ post }) => {
 
           {/* Counter */}
           <div className="absolute top-4 left-4 text-white/80 text-sm">
-            {lightboxIndex + 1} / {images.length}
+            {lightboxIndex + 1} / {lightboxImages.length}
           </div>
 
           {/* Navigation - Previous */}
-          {images.length > 1 && (
+          {lightboxImages.length > 1 && (
             <button
               onClick={() => navigateLightbox('prev')}
               className="absolute left-4 p-2 text-white/80 hover:text-white transition-colors"
@@ -182,13 +203,13 @@ const PostCard = ({ post }) => {
 
           {/* Image */}
           <img
-            src={images[lightboxIndex].data}
+            src={lightboxImages[lightboxIndex].data}
             alt=""
             className="max-w-[90vw] max-h-[90vh] object-contain"
           />
 
           {/* Navigation - Next */}
-          {images.length > 1 && (
+          {lightboxImages.length > 1 && (
             <button
               onClick={() => navigateLightbox('next')}
               className="absolute right-4 p-2 text-white/80 hover:text-white transition-colors"

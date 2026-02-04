@@ -6,6 +6,7 @@ import projectimg from '../assets/Joshua/NOVA CAPA JOSHUA.jpg'
 import project1 from '../assets/Joshua/CAPA DO CARD.jpg' //casa de ocolhimento
 import project2 from '../assets/Joshua/JoshuaRoupas.jpg'
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 // Hook personalizado para animações de scroll
 const useScrollAnimation = (threshold = 0.1) => {
@@ -99,6 +100,7 @@ const AnimatedCard = ({ children, className = "", delay = 0 }) => {
 
 const Joshua = () => {
     const navigate = useNavigate();
+    const { t } = useLanguage();
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
     const [scrollY, setScrollY] = useState(0);
@@ -117,35 +119,23 @@ const Joshua = () => {
         }, 1000);
     }, []);
 
-    const projects = [
-        {
-            id: 1,
-            title: "Lar Asca",
-            description: "Construção de uma casa de acolhimento para 50 crianças em situação de vulnerabilidade na província de Luanda.",
-            image: project1,
-            date: "Março 2023",
-            impact: "50 crianças beneficiadas",
-            category: "Construção",
-            icon: <Home className="w-5 h-5" />
-        },
-        {
-            id: 2,
-            title: "Campanha Vestir com Dignidade",
-            description: "Doação de roupas, calçados e itens de higiene pessoal para pessoas em situação de vulnerabilidade.",
-            image: project2,
-            date: "Dezembro 2023",
-            impact: "500 pessoas beneficiadas",
-            category: "Doação",
-            icon: <Gift className="w-5 h-5" />
-        },
-    ];
+    // Projects with images and icons
+    const projects = t.joshua.projectsData.map((project, index) => ({
+        ...project,
+        image: [project1, project2][index],
+        icon: [<Home className="w-5 h-5" />, <Gift className="w-5 h-5" />][index]
+    }));
 
-    const stats = [
-        { value: 8, label: 'Projectos Sociais', icon: <Gift className="w-6 h-6" /> },
-        { value: 2500, label: 'Pessoas Beneficiadas', icon: <Users className="w-6 h-6" /> },
-        { value: 3, label: 'Casas de Acolhimento', icon: <Home className="w-6 h-6" /> },
-        { value: 1.2, label: 'Investimento Social (M$)', icon: <HandHeart className="w-6 h-6" /> }
-    ];
+    // Stats with icons
+    const stats = t.joshua.statsData.map((stat, index) => ({
+        ...stat,
+        icon: [
+            <Gift className="w-6 h-6" />,
+            <Users className="w-6 h-6" />,
+            <Home className="w-6 h-6" />,
+            <HandHeart className="w-6 h-6" />
+        ][index]
+    }));
 
     const nextSlide = () => {
         setCurrentSlide((prev) => (prev === projects.length - 1 ? 0 : prev + 1));
@@ -159,13 +149,7 @@ const Joshua = () => {
         navigate(`/joshua/${projectId}`);
     };
 
-    const benefits = [
-        "Promoção da educação e formação profissional para jovens",
-        "Segurança alimentar para famílias em situação de vulnerabilidade",
-        "Acolhimento e proteção para crianças em risco social",
-        "Acesso à saúde em comunidades de difícil acesso",
-        "Desenvolvimento de habilidades profissionais e geração de renda"
-    ];
+    const benefits = t.joshua.benefitsData;
 
     return (
         <div className="min-h-screen bg-white overflow-hidden">
@@ -324,26 +308,26 @@ const Joshua = () => {
                         <div className="max-w-3xl">
                             <AnimatedSection animation="slideDown" delay={0}>
                                 <div className="inline-block px-4 py-2 bg-[#dc9859]/90 text-white text-sm font-medium rounded-full mb-3 backdrop-blur-sm">
-                                    Responsabilidade Social
+                                    {t.joshua.badge}
                                 </div>
                             </AnimatedSection>
 
                             <AnimatedSection animation="fadeLeft" delay={200}>
                                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                                    Projecto <span className="text-[#dc9859]">Joshua</span>
+                                    {t.joshua.heroTitle} <span className="text-[#dc9859]">{t.joshua.heroTitleHighlight}</span>
                                 </h1>
                             </AnimatedSection>
 
                             <AnimatedSection animation="fadeUp" delay={400}>
                                 <div className="flex items-center gap-3 mb-6">
                                     <Heart className="text-[#dc9859] w-6 h-6" />
-                                    <p className="text-xl text-[#dc9859] font-medium">Compromisso com o futuro de Angola</p>
+                                    <p className="text-xl text-[#dc9859] font-medium">{t.joshua.heroCommitment}</p>
                                 </div>
                             </AnimatedSection>
 
                             <AnimatedSection animation="fadeUp" delay={600}>
                                 <p className="text-lg text-gray-200 max-w-2xl mb-6">
-                                    Transformando vidas através de ações sociais e projectos de impacto que promovem dignidade, educação e esperança para as comunidades mais vulneráveis.
+                                    {t.joshua.heroDescription}
                                 </p>
                             </AnimatedSection>
 
@@ -356,11 +340,11 @@ const Joshua = () => {
                                         }}
                                         className="px-6 py-3 bg-[#dc9859] text-white rounded-lg hover:bg-[#b37a47] transition-all duration-300 flex items-center gap-2 group hover-lift"
                                     >
-                                        <span>Conheça Nossos Projectos</span>
+                                        <span>{t.joshua.knowProjects}</span>
                                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </button>
                                     <button className="px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-all duration-300 hover-lift">
-                                        Como Ajudar
+                                        {t.joshua.howToHelp}
                                     </button>
                                 </div>
                             </AnimatedSection>
@@ -382,12 +366,12 @@ const Joshua = () => {
                     <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
-                            <span className="text-sm font-medium text-[#dc9859]">Sobre o Projecto</span>
+                            <span className="text-sm font-medium text-[#dc9859]">{t.joshua.aboutBadge}</span>
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-6">Responsabilidade Social</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-6">{t.joshua.aboutTitle}</h2>
                         <p className="text-lg text-gray-600 mb-8">
-                            O Projecto Joshua representa o compromisso da Copia Group of Companies com a construção de um futuro mais justo e inclusivo para todos os angolanos.
+                            {t.joshua.aboutDescription}
                         </p>
                     </AnimatedSection>
 
@@ -424,7 +408,7 @@ const Joshua = () => {
                                 <h3 className="text-3xl font-bold mb-4">{projects[currentSlide].title}</h3>
                                 <p className="text-lg text-gray-600 mb-6">{projects[currentSlide].description}</p>
                                 <div className="bg-gradient-to-r from-[#dc9859]/10 to-[#dc9859]/5 p-6 rounded-xl mb-8 border-l-4 border-[#dc9859]">
-                                    <div className="font-medium text-gray-700 mb-2">Impacto do Projecto:</div>
+                                    <div className="font-medium text-gray-700 mb-2">{t.joshua.projectImpact}</div>
                                     <div className="text-xl font-bold text-[#dc9859]">{projects[currentSlide].impact}</div>
                                 </div>
 
@@ -461,12 +445,12 @@ const Joshua = () => {
                             <div>
                                 <div className="flex items-center gap-2 mb-2">
                                     <div className="w-6 h-1 bg-[#dc9859] rounded-full"></div>
-                                    <h3 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">Nosso Compromisso</h3>
+                                    <h3 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">{t.joshua.commitmentBadge}</h3>
                                 </div>
-                                <h2 className="text-2xl md:text-3xl font-bold">Impacto na Sociedade</h2>
+                                <h2 className="text-2xl md:text-3xl font-bold">{t.joshua.commitmentTitle}</h2>
                             </div>
                             <p className="text-gray-600 max-w-xl">
-                                Através do Projecto Joshua, trabalhamos para criar um impacto positivo e duradouro nas comunidades mais vulneráveis de Angola.
+                                {t.joshua.commitmentDescription}
                             </p>
                         </div>
 
@@ -489,7 +473,7 @@ const Joshua = () => {
             </section>
 
             {/* Stats Section com contadores animados */}
-            <StatsSection stats={stats} />
+            <StatsSection stats={stats} t={t} />
 
             {/* Featured Projects */}
             <section id="projects-section" className="py-20 bg-gray-50 relative overflow-hidden">
@@ -499,12 +483,12 @@ const Joshua = () => {
                     <AnimatedSection className="text-center mb-16">
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
-                            <span className="text-sm font-medium text-[#dc9859]">Nossas Ações</span>
+                            <span className="text-sm font-medium text-[#dc9859]">{t.joshua.projectsBadge}</span>
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4">Projectos em Destaque</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.joshua.projectsTitle}</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">
-                            Conheça algumas das nossas principais iniciativas que estão transformando vidas em Angola
+                            {t.joshua.projectsDescription}
                         </p>
                     </AnimatedSection>
 
@@ -544,7 +528,7 @@ const Joshua = () => {
                                             onClick={() => handleProjectClick(project.id)}
                                             className="text-[#dc9859] font-medium flex items-center gap-2 group-hover:gap-3 transition-all hover:underline focus:outline-none focus:ring-2 focus:ring-[#dc9859] focus:ring-offset-2 rounded-md px-2 py-1"
                                         >
-                                            <span>Saiba mais</span>
+                                            <span>{t.joshua.readMore}</span>
                                             <ArrowRight className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -555,7 +539,7 @@ const Joshua = () => {
 
                     <AnimatedSection className="text-center mt-12">
                         <button className="px-8 py-4 border-2 border-[#dc9859] text-[#dc9859] rounded-lg hover:bg-[#dc9859] hover:text-white transition-all duration-300 flex items-center gap-2 mx-auto group hover-lift">
-                            <span>Ver Todos os Projectos</span>
+                            <span>{t.joshua.viewAllProjects}</span>
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </button>
                     </AnimatedSection>
@@ -575,20 +559,20 @@ const Joshua = () => {
                             <Heart className="w-8 h-8 text-[#dc9859]" />
                         </div>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                            Junte-se a Nós Nesta Missão
+                            {t.joshua.ctaTitle}
                         </h2>
                         <p className="text-xl text-white/90 mb-10 leading-relaxed">
-                            Cada contribuição, por menor que seja, pode fazer uma grande diferença na vida de quem mais precisa. Você pode ser parte desta transformação.
+                            {t.joshua.ctaDescription}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <button className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-all duration-300 group hover-lift">
                                 <span className="flex items-center justify-center gap-2">
-                                    Como Contribuir
+                                    {t.joshua.howToContribute}
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </span>
                             </button>
                             <button className="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-all duration-300 hover-lift">
-                                Seja Voluntário
+                                {t.joshua.beVolunteer}
                             </button>
                         </div>
                     </AnimatedSection>
@@ -599,7 +583,7 @@ const Joshua = () => {
 };
 
 // Componente separado para Stats com contadores animados
-const StatsSection = ({ stats }) => {
+const StatsSection = ({ stats, t }) => {
     const [ref, isVisible] = useScrollAnimation(0.3);
 
     return (
@@ -611,12 +595,12 @@ const StatsSection = ({ stats }) => {
                 <AnimatedSection className="text-center mb-12">
                     <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-white/10 rounded-full mb-4">
                         <div className="w-2 h-2 rounded-full bg-white"></div>
-                        <span className="text-sm font-medium text-white">Resultados</span>
+                        <span className="text-sm font-medium text-white">{t.joshua.statsBadge}</span>
                         <div className="w-2 h-2 rounded-full bg-white"></div>
                     </div>
-                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Nosso Impacto</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{t.joshua.statsTitle}</h2>
                     <p className="text-xl text-white/80 max-w-2xl mx-auto">
-                        Números que refletem nosso compromisso com a transformação social em Angola
+                        {t.joshua.statsDescription}
                     </p>
                 </AnimatedSection>
 

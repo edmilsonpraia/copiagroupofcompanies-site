@@ -9,23 +9,14 @@ const PostFeed = ({ maxPosts = 6 }) => {
   const [showAll, setShowAll] = useState(false);
   const { t } = useLanguage();
 
-  // Load posts from localStorage
+  // Load posts from backend
   useEffect(() => {
-    const loadPosts = () => {
-      setPosts(getPosts());
+    const loadPosts = async () => {
+      const loadedPosts = await getPosts();
+      setPosts(loadedPosts);
     };
 
     loadPosts();
-
-    // Listen for storage changes (in case admin adds posts in another tab)
-    const handleStorageChange = (e) => {
-      if (e.key === 'cgc_posts') {
-        loadPosts();
-      }
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
   // If no posts, don't render the section

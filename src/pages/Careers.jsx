@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, MapPin, Building2, GraduationCap, Users, Heart, Star, ArrowRight, Briefcase, Clock, ChevronRight, Shield, Trophy, BookOpen, HandHeart, Wrench, UserCheck, BadgeCheck, TrendingUp, Mail, Calendar, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import carrer from "../assets/Carreira/847A0225.jpg"
 
 // Placeholder images - substituir pelas reais
@@ -114,6 +115,7 @@ const StatCard = ({ value, label, shouldStart }) => {
 };
 
 const Careers = () => {
+    const { t } = useLanguage();
     const [activeFilter, setActiveFilter] = useState('all');
     const [isLoading, setIsLoading] = useState(true);
     const [scrollY, setScrollY] = useState(0);
@@ -133,183 +135,34 @@ const Careers = () => {
         }, 1000);
     }, []);
 
-    const companyValues = [
-        {
-            title: 'Profissionalismo',
-            description: 'É o conjunto de características que compõem um profissional, formado por suas competências e ética, no que rege o seu campo de trabalho.',
-            icon: Star
-        },
-        {
-            title: 'Carreira',
-            description: 'É a construção da reputação e da imagem, promovendo a credibilidade para a realização da actividade profissional.',
-            icon: Briefcase
-        },
-        {
-            title: 'Liderança',
-            description: 'É arte de comandar pessoas atraindo seguidores e influenciando de forma positiva mentalidades e comportamentos.',
-            icon: Users
-        },
-        {
-            title: 'Humanismo',
-            description: 'É o conjunto de ideiais e princípios que valorizam as acções humanas e valores morais.',
-            icon: Heart
-        }
-    ];
+    const companyValues = t.careers.companyValues.map((value, index) => ({
+        ...value,
+        icon: [Star, Briefcase, Users, Heart][index]
+    }));
 
-    const jobCategories = [
-        { id: 'all', name: 'Todas', icon: <Star className="w-4 h-4" /> },
-        { id: 'engineering', name: 'Engenharia', icon: <Building2 className="w-4 h-4" /> },
-        { id: 'technical', name: 'Técnico', icon: <Wrench className="w-4 h-4" /> },
-        { id: 'administrative', name: 'Administrativo', icon: <Briefcase className="w-4 h-4" /> }
-    ];
+    const jobCategories = t.careers.jobCategories.map((category, index) => ({
+        ...category,
+        icon: [
+            <Star className="w-4 h-4" />,
+            <Building2 className="w-4 h-4" />,
+            <Wrench className="w-4 h-4" />,
+            <Briefcase className="w-4 h-4" />
+        ][index]
+    }));
 
-    const jobs = [
-        {
-            id: 1,
-            title: 'Engenheiro Civil',
-            department: 'Engenharia',
-            image: sustentability,
-            location: 'Caculo Cabaça',
-            type: 'Tempo Integral',
-            category: 'engineering',
-            posted: '2 dias atrás',
-            isOpen: false,
-            description: 'Supervisão técnica de obras de infraestrutura hidrelétrica.',
-            requirements: [
-                'Formação em Engenharia Civil',
-                'Experiência em obras de grande porte',
-                'Conhecimento em Projectos hidroelétricos',
-                'Disponibilidade para trabalhar em Caculo Cabaça'
-            ]
-        },
-        {
-            id: 2,
-            title: 'Técnico de Segurança do Trabalho',
-            department: 'HSE',
-            image: sustentability,
-            location: 'Dumbo',
-            type: 'Tempo Integral',
-            category: 'technical',
-            posted: '3 dias atrás',
-            isOpen: false,
-            description: 'Implementação de medidas de segurança em canteiro de obras.',
-            requirements: [
-                'Formação Técnica em Segurança do Trabalho',
-                'Experiência em obras civis',
-                'Conhecimento das normas de segurança',
-                'Disponibilidade para turnos'
-            ]
-        },
-        {
-            id: 3,
-            image: sustentability,
-            title: 'Analista Administrativo',
-            department: 'Administração',
-            location: 'Luanda',
-            type: 'Tempo Integral',
-            category: 'administrative',
-            posted: '5 dias atrás',
-            isOpen: false,
-            description: 'Suporte administrativo às operações da empresa.',
-            requirements: [
-                'Formação em Administração ou áreas afins',
-                'Experiência em gestão administrativa',
-                'Domínio do Pacote Office',
-                'Habilidades organizacionais'
-            ]
-        },
-        {
-            id: 4,
-            image: sustentability,
-            title: 'Engenheiro Eletricista',
-            department: 'Engenharia',
-            location: 'Caculo Cabaça',
-            type: 'Tempo Integral',
-            category: 'engineering',
-            posted: '1 semana atrás',
-            isOpen: false,
-            description: 'Projectos elétricos e supervisão de instalações.',
-            requirements: [
-                'Formação em Engenharia Elétrica',
-                'Experiência em Projectos hidroelétricos',
-                'Conhecimento de sistemas de alta tensão',
-                'Disponibilidade para trabalho em campo'
-            ]
-        },
-        {
-            id: 5,
-            image: sustentability,
-            title: 'Técnico em Logística',
-            department: 'Operações',
-            location: 'Luanda',
-            type: 'Tempo Integral',
-            category: 'technical',
-            posted: '1 semana atrás',
-            isOpen: false,
-            description: 'Gestão de operações logísticas e transporte.',
-            requirements: [
-                'Formação em Logística',
-                'Experiência em gestão de frotas',
-                'Conhecimento em supply chain',
-                'Disponibilidade para viagens'
-            ]
-        },
-        {
-            id: 6,
-            image: sustentability,
-            title: 'Técnico de Suporte em TI',
-            department: 'Tecnologia da Informação',
-            location: 'Luanda',
-            type: 'Tempo Integral',
-            category: 'technical',
-            posted: '3 dias atrás',
-            isOpen: false,
-            description: 'Responsável por prestar suporte técnico a usuários, manutenção de hardware e software, e garantir o bom funcionamento da infraestrutura de TI.',
-            requirements: [
-                'Formação em Informática, Redes ou áreas relacionadas',
-                'Conhecimento em manutenção de computadores e redes',
-                'Experiência com suporte a usuários',
-                'Boa comunicação e habilidades interpessoais'
-            ]
-        }
-    ];
+    const jobs = t.careers.jobsData.map((job) => ({
+        ...job,
+        image: sustentability
+    }));
 
     const filteredJobs = activeFilter === 'all'
         ? jobs
         : jobs.filter(job => job.category === activeFilter);
 
-    const benefits = [
-        {
-            title: 'Plano de saúde',
-            description: 'Assistência médica e odontológica para você e sua família.',
-            icon: Heart
-        },
-        {
-            title: 'Vale alimentação',
-            description: 'Subsídio alimentar para garantir suas refeições diárias.',
-            icon: HandHeart
-        },
-        {
-            title: 'Vale transporte',
-            description: 'Ajuda de custo para seu deslocamento diário.',
-            icon: MapPin
-        },
-        {
-            title: 'Plano de carreira',
-            description: 'Oportunidades de crescimento profissional dentro da empresa.',
-            icon: TrendingUp
-        },
-        {
-            title: 'Capacitação contínua',
-            description: 'Programas de desenvolvimento e aperfeiçoamento profissional.',
-            icon: BookOpen
-        },
-        {
-            title: 'Ambiente dinâmico',
-            description: 'Cultura colaborativa e inovadora para você desenvolver seu potencial.',
-            icon: Users
-        }
-    ];
+    const benefits = t.careers.benefitsData.map((benefit, index) => ({
+        ...benefit,
+        icon: [Heart, HandHeart, MapPin, TrendingUp, BookOpen, Users][index]
+    }));
 
     // Para controlar animação dos contadores
     const [statsRef, statsVisible] = useScrollAnimation(0.3);
@@ -486,22 +339,22 @@ const Careers = () => {
                         <div className="max-w-3xl">
                             <AnimatedSection animation="slideDown" delay={0}>
                                 <div className="inline-block px-4 py-2 bg-[#dc9859]/90 text-white text-sm font-medium rounded-full mb-3 backdrop-blur-sm">
-                                    Trabalhe Conosco
+                                    {t.careers.heroBadge}
                                 </div>
                             </AnimatedSection>
-                            
+
                             <AnimatedSection animation="fadeLeft" delay={200}>
                                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                                    Carreiras na <span className="text-[#dc9859]">CGC</span>
+                                    {t.careers.heroTitle} <span className="text-[#dc9859]">{t.careers.heroTitleHighlight}</span>
                                 </h1>
                             </AnimatedSection>
-                            
+
                             <AnimatedSection animation="fadeUp" delay={400}>
                                 <p className="text-lg text-gray-200 max-w-2xl mb-6">
-                                    Faça parte de uma empresa que está transformando o futuro de Angola através de projectos inovadores e desafiadores.
+                                    {t.careers.heroDescription}
                                 </p>
                             </AnimatedSection>
-                            
+
                             <AnimatedSection animation="fadeUp" delay={600}>
                                 <div className="flex flex-wrap gap-4">
                                     <button
@@ -511,13 +364,13 @@ const Careers = () => {
                                         }}
                                         className="px-6 py-3 bg-[#dc9859] text-white rounded-lg hover:bg-[#b37a47] transition-all duration-300 flex items-center gap-2 group hover-lift"
                                     >
-                                        <span>Ver Oportunidades</span>
+                                        <span>{t.careers.heroButtonPrimary}</span>
                                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </button>
                                     <button
                                         className="px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-all duration-300 hover-lift"
                                     >
-                                        Sobre a Empresa
+                                        {t.careers.heroButtonSecondary}
                                     </button>
                                 </div>
                             </AnimatedSection>
@@ -539,12 +392,12 @@ const Careers = () => {
                     <AnimatedSection className="text-center mb-16">
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
-                            <span className="text-sm font-medium text-[#dc9859]">Nossos Princípios</span>
+                            <span className="text-sm font-medium text-[#dc9859]">{t.careers.cultureBadge}</span>
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4">Nossa Cultura</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.careers.cultureTitle}</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">
-                            Conheça os valores que guiam nossa Equipa e fazem da CGC um excelente lugar para trabalhar
+                            {t.careers.cultureDescription}
                         </p>
                     </AnimatedSection>
 
@@ -566,10 +419,9 @@ const Careers = () => {
 
                     {/* Estatísticas com contadores animados */}
                     <div ref={statsRef} className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8">
-                        <StatCard value="8+" label="Anos de Experiência" shouldStart={statsVisible} />
-                        <StatCard value="150+" label="Profissionais" shouldStart={statsVisible} />
-                        <StatCard value="10+" label="Projectos Concluídos" shouldStart={statsVisible} />
-                        <StatCard value="3+" label="Escritórios" shouldStart={statsVisible} />
+                        {t.careers.statsData.map((stat, index) => (
+                            <StatCard key={index} value={stat.value} label={stat.label} shouldStart={statsVisible} />
+                        ))}
                     </div>
                 </div>
             </section>
@@ -585,9 +437,9 @@ const Careers = () => {
                         <div>
                             <div className="flex items-center gap-2 mb-2">
                                 <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                <h3 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">Vagas Abertas</h3>
+                                <h3 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">{t.careers.jobsSectionBadge}</h3>
                             </div>
-                            <h2 className="text-3xl md:text-4xl font-bold">Oportunidades</h2>
+                            <h2 className="text-3xl md:text-4xl font-bold">{t.careers.jobsSectionTitle}</h2>
                         </div>
 
                         <div className="flex flex-wrap gap-2">
@@ -616,10 +468,10 @@ const Careers = () => {
                         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 max-w-2xl mx-auto text-center">
                             <div className="flex items-center justify-center gap-2 mb-2">
                                 <X className="w-5 h-5 text-amber-600" />
-                                <h3 className="text-lg font-semibold text-amber-800">Vagas Temporariamente Fechadas</h3>
+                                <h3 className="text-lg font-semibold text-amber-800">{t.careers.jobsWarningTitle}</h3>
                             </div>
                             <p className="text-amber-700">
-                                Actualmente não temos vagas abertas. Fique atento às nossas redes sociais para futuras oportunidades.
+                                {t.careers.jobsWarningText}
                             </p>
                         </div>
                     </AnimatedSection>
@@ -649,7 +501,7 @@ const Careers = () => {
                                                 </span>
                                                 {!job.isOpen && (
                                                     <span className="px-2 py-1 bg-red-500/90 text-white text-xs font-medium rounded-full">
-                                                        Fechada
+                                                        {t.careers.closedBadge}
                                                     </span>
                                                 )}
                                             </div>
@@ -671,9 +523,9 @@ const Careers = () => {
                                     <div className="p-6">
                                         <div className="text-sm text-gray-500 mb-4 flex items-center gap-1">
                                             <Calendar className="w-4 h-4" />
-                                            <span>Publicada {job.posted}</span>
+                                            <span>{t.careers.publishedLabel} {job.posted}</span>
                                         </div>
-                                        <h4 className="font-semibold mb-3">Requisitos:</h4>
+                                        <h4 className="font-semibold mb-3">{t.careers.requirementsLabel}</h4>
                                         <ul className="space-y-2 mb-6">
                                             {job.requirements.map((req, idx) => (
                                                 <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
@@ -686,12 +538,12 @@ const Careers = () => {
                                             disabled={!job.isOpen}
                                             onClick={() => job.isOpen && navigate(`/JobApplication/${job.id}`)}
                                             className={`w-full px-4 py-2 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 group ${
-                                                job.isOpen 
-                                                    ? 'border border-[#dc9859] text-[#dc9859] hover:bg-[#dc9859] hover:text-white hover-lift' 
+                                                job.isOpen
+                                                    ? 'border border-[#dc9859] text-[#dc9859] hover:bg-[#dc9859] hover:text-white hover-lift'
                                                     : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                                             }`}
                                         >
-                                            <span>{job.isOpen ? 'Candidatar-se' : 'Vaga Fechada'}</span>
+                                            <span>{job.isOpen ? t.careers.applyButton : t.careers.closedButton}</span>
                                             {job.isOpen && <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
                                         </button>
                                     </div>
@@ -705,13 +557,13 @@ const Careers = () => {
                             <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
                                 <Search className="w-8 h-8 text-gray-400" />
                             </div>
-                            <h3 className="text-xl font-bold mb-2">Nenhuma vaga encontrada</h3>
-                            <p className="text-gray-600 mb-6">Não encontramos vagas para esta categoria no momento.</p>
+                            <h3 className="text-xl font-bold mb-2">{t.careers.noJobsTitle}</h3>
+                            <p className="text-gray-600 mb-6">{t.careers.noJobsDescription}</p>
                             <button
                                 onClick={() => setActiveFilter('all')}
                                 className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors hover-lift"
                             >
-                                Ver todas as vagas
+                                {t.careers.viewAllJobsButton}
                             </button>
                         </AnimatedSection>
                     )}
@@ -721,7 +573,7 @@ const Careers = () => {
                             onClick={() => navigate("/JobListings")}
                             className="px-8 py-4 border-2 border-[#dc9859] text-[#dc9859] rounded-lg hover:bg-[#dc9859] hover:text-white transition-all duration-300 flex items-center gap-2 mx-auto group hover-lift"
                         >
-                            <span>Ver Todas as Vagas</span>
+                            <span>{t.careers.viewAllJobsButtonLarge}</span>
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </button>
                     </AnimatedSection>
@@ -734,12 +586,12 @@ const Careers = () => {
                     <AnimatedSection className="text-center mb-16">
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
-                            <span className="text-sm font-medium text-[#dc9859]">O Que Oferecemos</span>
+                            <span className="text-sm font-medium text-[#dc9859]">{t.careers.benefitsBadge}</span>
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4">Benefícios</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.careers.benefitsTitle}</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">
-                            Oferecemos um pacote completo de benefícios para nossos colaboradores
+                            {t.careers.benefitsDescription}
                         </p>
                     </AnimatedSection>
 
@@ -776,57 +628,45 @@ const Careers = () => {
                     <AnimatedSection className="text-center mb-16">
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
-                            <span className="text-sm font-medium text-[#dc9859]">Depoimentos</span>
+                            <span className="text-sm font-medium text-[#dc9859]">{t.careers.testimonialsBadge}</span>
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4">O Que Dizem Nossos Colaboradores</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.careers.testimonialsTitle}</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">
-                            Conheça a experiência de quem já faz parte da nossa equipa
+                            {t.careers.testimonialsDescription}
                         </p>
                     </AnimatedSection>
 
                     <div className="grid md:grid-cols-3 gap-8">
-                        {[
-                            {
-                                name: "Ana Silva",
-                                role: "Engenheira de Projectos",
-                                quote: "Trabalhar na COPIA Group é uma experiência enriquecedora. Tenho a oportunidade de participar de grandes projectos e crescer profissionalmente todos os dias.",
-                                image: "https://images.unsplash.com/photo-1494790108755-2616b612b1dc?w=100&h=100&fit=crop&crop=face"
-                            },
-                            {
-                                name: "João Santos",
-                                role: "Técnico de Segurança",
-                                quote: "O ambiente de trabalho é colaborativo e desafiador. A empresa valoriza a segurança e o bem-estar de todos os colaboradores.",
-                                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
-                            },
-                            {
-                                name: "Maria Fernandes",
-                                role: "Analista Administrativa",
-                                quote: "Aqui encontrei um lugar onde posso desenvolver minhas habilidades e contribuir para o crescimento da empresa e do país.",
-                                image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
-                            }
-                        ].map((testimonial, index) => (
-                            <AnimatedCard
-                                key={index}
-                                delay={index * 200}
-                                className="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 relative border border-gray-100 hover-lift"
-                            >
-                                <div className="mb-6">
-                                    <div className="text-[#dc9859] text-2xl">"</div>
-                                    <p className="text-gray-600 italic">{testimonial.quote}</p>
-                                    <div className="text-[#dc9859] text-2xl text-right">"</div>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full overflow-hidden">
-                                        <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
+                        {t.careers.testimonialsData.map((testimonial, index) => {
+                            const images = [
+                                "https://images.unsplash.com/photo-1494790108755-2616b612b1dc?w=100&h=100&fit=crop&crop=face",
+                                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+                                "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+                            ];
+                            return (
+                                <AnimatedCard
+                                    key={index}
+                                    delay={index * 200}
+                                    className="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 relative border border-gray-100 hover-lift"
+                                >
+                                    <div className="mb-6">
+                                        <div className="text-[#dc9859] text-2xl">"</div>
+                                        <p className="text-gray-600 italic">{testimonial.quote}</p>
+                                        <div className="text-[#dc9859] text-2xl text-right">"</div>
                                     </div>
-                                    <div>
-                                        <h4 className="font-semibold">{testimonial.name}</h4>
-                                        <p className="text-sm text-gray-500">{testimonial.role}</p>
+                                    <div className="flex items-center gap-4">
+                                        <div className="w-12 h-12 rounded-full overflow-hidden">
+                                            <img src={images[index]} alt={testimonial.name} className="w-full h-full object-cover" />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-semibold">{testimonial.name}</h4>
+                                            <p className="text-sm text-gray-500">{testimonial.role}</p>
+                                        </div>
                                     </div>
-                                </div>
-                            </AnimatedCard>
-                        ))}
+                                </AnimatedCard>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
@@ -844,10 +684,10 @@ const Careers = () => {
                             <Briefcase className="w-8 h-8 text-[#dc9859]" />
                         </div>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                            Construa Sua Carreira Conosco
+                            {t.careers.ctaTitle}
                         </h2>
                         <p className="text-xl text-white/90 mb-10 leading-relaxed">
-                            Junte-se à nossa Equipa e faça parte de Projectos que estão transformando Angola e construindo um futuro melhor para todos.
+                            {t.careers.ctaDescription}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <button
@@ -855,7 +695,7 @@ const Careers = () => {
                                 className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-all duration-300 group hover-lift"
                             >
                                 <span className="flex items-center justify-center gap-2">
-                                    Ver Todas as Vagas
+                                    {t.careers.ctaButtonPrimary}
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </span>
                             </button>
@@ -865,7 +705,7 @@ const Careers = () => {
                             >
                                 <span className="flex items-center justify-center gap-2">
                                     <Mail className="w-4 h-4" />
-                                    Envie seu currículo
+                                    {t.careers.ctaButtonSecondary}
                                 </span>
                             </button>
                         </div>

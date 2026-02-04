@@ -1,125 +1,118 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Image,
-  Video,
-  X,
-  Upload,
-  Link as LinkIcon,
   Eye,
   Send,
   AlertCircle,
-  CheckCircle
+  CheckCircle,
+  ChevronUp,
+  ChevronDown,
+  Trash2,
+  Type,
+  Image,
+  Images,
+  Video
 } from 'lucide-react';
 import { createPost } from '../../utils/postsStorage';
-import {
-  fileToBase64,
-  isValidImageType,
-  isValidFileSize,
-  getVideoEmbedUrl,
-  compressImage,
-  formatFileSize
-} from '../../utils/mediaHelpers';
+import { createDefaultBlock, buildLegacyFields, parseSimpleMarkdown } from '../../utils/markdownParser';
+import { getVideoEmbedUrl } from '../../utils/mediaHelpers';
 import { useLanguage } from '../../context/LanguageContext';
+import BlockToolbar from '../../Components/admin/BlockToolbar';
+import TextBlockEditor from '../../Components/admin/TextBlockEditor';
+import ImageBlockEditor from '../../Components/admin/ImageBlockEditor';
+import CarouselBlockEditor from '../../Components/admin/CarouselBlockEditor';
+import VideoBlockEditor from '../../Components/admin/VideoBlockEditor';
+import BlockRenderer from '../../Components/feed/BlockRenderer';
+
+const blockTypeIcons = {
+  text: Type,
+  image: Image,
+  carousel: Images,
+  video: Video,
+};
+
+const blockTypeLabels = {
+  text: 'Texto',
+  image: 'Imagem',
+  carousel: 'Carrossel',
+  video: 'Video',
+};
 
 const CreatePost = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
-  const fileInputRef = useRef(null);
 
-  const [text, setText] = useState('');
-  const [images, setImages] = useState([]);
-  const [videoUrl, setVideoUrl] = useState('');
-  const [videoType, setVideoType] = useState('url'); // 'url' or 'upload'
+  const [blocks, setBlocks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const [blockErrors, setBlockErrors] = useState({});
   const [success, setSuccess] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
 
-  // Handle image upload
-  const handleImageUpload = async (e) => {
-    const files = Array.from(e.target.files);
-    setErrors({ ...errors, images: null });
-
-    for (const file of files) {
-      // Validate file type
-      if (!isValidImageType(file)) {
-        setErrors(prev => ({
-          ...prev,
-          images: 'Apenas imagens JPEG, PNG, GIF ou WebP são permitidas.'
-        }));
-        continue;
-      }
-
-      // Validate file size (5MB)
-      if (!isValidFileSize(file, 5)) {
-        setErrors(prev => ({
-          ...prev,
-          images: 'Cada imagem deve ter no máximo 5MB.'
-        }));
-        continue;
-      }
-
-      try {
-        // Convert to base64
-        let base64 = await fileToBase64(file);
-
-        // Compress if larger than 1MB
-        if (file.size > 1024 * 1024) {
-          base64 = await compressImage(base64, 1200, 0.8);
-        }
-
-        setImages(prev => [...prev, {
-          id: `img_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-          data: base64,
-          name: file.name,
-          size: file.size
-        }]);
-      } catch (error) {
-        console.error('Error processing image:', error);
-        setErrors(prev => ({
-          ...prev,
-          images: 'Erro ao processar a imagem.'
-        }));
-      }
-    }
-
-    // Reset input
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
+  // Block management
+  const addBlock = (type) => {
+    const newBlock = createDefaultBlock(type);
+    setBlocks(prev => [...prev, newBlock]);
   };
 
-  // Remove image
-  const removeImage = (id) => {
-    setImages(prev => prev.filter(img => img.id !== id));
+  const removeBlock = (blockId) => {
+    setBlocks(prev => prev.filter(b => b.id !== blockId));
+    setBlockErrors(prev => {
+      const updated = { ...prev };
+      delete updated[blockId];
+      return updated;
+    });
   };
 
-  // Handle video URL change
-  const handleVideoUrlChange = (url) => {
-    setVideoUrl(url);
-    setErrors({ ...errors, video: null });
+  const moveBlock = (blockId, direction) => {
+    setBlocks(prev => {
+      const index = prev.findIndex(b => b.id === blockId);
+      if (index === -1) return prev;
 
-    if (url && !getVideoEmbedUrl(url)) {
-      setErrors(prev => ({
-        ...prev,
-        video: 'URL de vídeo inválida. Use links do YouTube ou Vimeo.'
-      }));
-    }
+      const newIndex = direction === 'up' ? index - 1 : index + 1;
+      if (newIndex < 0 || newIndex >= prev.length) return prev;
+
+      const newBlocks = [...prev];
+      [newBlocks[index], newBlocks[newIndex]] = [newBlocks[newIndex], newBlocks[index]];
+      return newBlocks;
+    });
+  };
+
+  const updateBlockContent = (blockId, newContent) => {
+    setBlocks(prev => prev.map(b =>
+      b.id === blockId ? { ...b, content: newContent } : b
+    ));
+  };
+
+  const setBlockError = (blockId) => (error) => {
+    setBlockErrors(prev => ({ ...prev, [blockId]: error }));
   };
 
   // Validate form
   const validateForm = () => {
     const newErrors = {};
 
-    // Must have text or media
-    if (!text.trim() && images.length === 0 && !videoUrl) {
-      newErrors.general = 'Adicione texto, imagens ou um vídeo.';
+    if (blocks.length === 0) {
+      newErrors.general = t.admin?.noBlocks || 'Adicione pelo menos um bloco de conteúdo.';
     }
 
-    // Validate video URL if provided
-    if (videoUrl && !getVideoEmbedUrl(videoUrl)) {
-      newErrors.video = 'URL de vídeo inválida.';
+    // Check that blocks have content
+    let hasContent = false;
+    for (const block of blocks) {
+      if (block.type === 'text' && block.content.text?.trim()) hasContent = true;
+      if ((block.type === 'image' || block.type === 'carousel') && block.content.images?.length > 0) hasContent = true;
+      if (block.type === 'video' && block.content.url && getVideoEmbedUrl(block.content.url)) hasContent = true;
+    }
+
+    if (blocks.length > 0 && !hasContent) {
+      newErrors.general = t.admin?.emptyBlocks || 'Os blocos de conteúdo estão vazios.';
+    }
+
+    // Check carousel has at least 2 images
+    for (const block of blocks) {
+      if (block.type === 'carousel' && block.content.images?.length === 1) {
+        newErrors.general = t.admin?.carouselMinImages || 'O carrossel precisa de pelo menos 2 imagens.';
+      }
     }
 
     setErrors(newErrors);
@@ -136,20 +129,41 @@ const CreatePost = () => {
     setErrors({});
 
     try {
+      // Build content blocks for the API
+      const contentBlocks = blocks.map(block => {
+        if (block.type === 'text') {
+          return {
+            ...block,
+            content: {
+              text: block.content.text,
+              html: parseSimpleMarkdown(block.content.text)
+            }
+          };
+        }
+        if (block.type === 'video') {
+          return {
+            ...block,
+            content: {
+              url: block.content.url,
+              embedUrl: getVideoEmbedUrl(block.content.url) || ''
+            }
+          };
+        }
+        return block;
+      });
+
+      // Build legacy fields for backward compatibility
+      const legacy = buildLegacyFields(blocks);
+
       const postData = {
-        text: text.trim(),
-        images: images,
-        video: videoUrl ? {
-          type: 'external',
-          url: videoUrl,
-          embedUrl: getVideoEmbedUrl(videoUrl)
-        } : null
+        text: legacy.text,
+        contentBlocks: contentBlocks,
+        media: legacy.media,
       };
 
-      createPost(postData);
+      await createPost(postData);
       setSuccess(true);
 
-      // Redirect after success
       setTimeout(() => {
         navigate('/cgc-admin/dashboard/posts');
       }, 1500);
@@ -160,65 +174,80 @@ const CreatePost = () => {
     }
   };
 
-  // Preview component
-  const PostPreview = () => (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-      <div className="p-4 border-b border-gray-100">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#dc9859] rounded-full flex items-center justify-center">
-            <span className="text-white font-bold">CGC</span>
-          </div>
-          <div>
-            <p className="font-semibold text-gray-900">{t.admin.copiaGroupCompanies}</p>
-            <p className="text-xs text-gray-500">{t.feed.justNow}</p>
-          </div>
-        </div>
-      </div>
-
-      {text && (
-        <div className="px-4 py-3">
-          <p className="text-gray-800 whitespace-pre-wrap">{text}</p>
-        </div>
-      )}
-
-      {images.length > 0 && (
-        <div className={`grid gap-1 ${images.length === 1 ? 'grid-cols-1' : images.length === 2 ? 'grid-cols-2' : 'grid-cols-2'}`}>
-          {images.slice(0, 4).map((img, index) => (
-            <div key={img.id} className={`relative ${images.length === 3 && index === 0 ? 'col-span-2' : ''}`}>
-              <img
-                src={img.data}
-                alt=""
-                className="w-full h-48 object-cover"
-              />
-              {images.length > 4 && index === 3 && (
-                <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                  <span className="text-white text-2xl font-bold">+{images.length - 4}</span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {videoUrl && getVideoEmbedUrl(videoUrl) && (
-        <div className="aspect-video">
-          <iframe
-            src={getVideoEmbedUrl(videoUrl)}
-            className="w-full h-full"
-            allowFullScreen
-            title="Video preview"
+  // Render block editor based on type
+  const renderBlockEditor = (block) => {
+    switch (block.type) {
+      case 'text':
+        return (
+          <TextBlockEditor
+            content={block.content}
+            onChange={(c) => updateBlockContent(block.id, c)}
           />
-        </div>
-      )}
-    </div>
-  );
+        );
+      case 'image':
+        return (
+          <ImageBlockEditor
+            content={block.content}
+            onChange={(c) => updateBlockContent(block.id, c)}
+            errors={blockErrors[block.id]}
+            setErrors={setBlockError(block.id)}
+          />
+        );
+      case 'carousel':
+        return (
+          <CarouselBlockEditor
+            content={block.content}
+            onChange={(c) => updateBlockContent(block.id, c)}
+            errors={blockErrors[block.id]}
+            setErrors={setBlockError(block.id)}
+          />
+        );
+      case 'video':
+        return (
+          <VideoBlockEditor
+            content={block.content}
+            onChange={(c) => updateBlockContent(block.id, c)}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  // Build preview blocks with parsed HTML
+  const previewBlocks = blocks.map(block => {
+    if (block.type === 'text') {
+      return {
+        ...block,
+        content: {
+          ...block.content,
+          html: parseSimpleMarkdown(block.content.text)
+        }
+      };
+    }
+    if (block.type === 'video') {
+      return {
+        ...block,
+        content: {
+          ...block.content,
+          embedUrl: getVideoEmbedUrl(block.content.url) || ''
+        }
+      };
+    }
+    return block;
+  }).filter(block => {
+    if (block.type === 'text') return block.content.text?.trim();
+    if (block.type === 'image' || block.type === 'carousel') return block.content.images?.length > 0;
+    if (block.type === 'video') return block.content.url && block.content.embedUrl;
+    return false;
+  });
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">{t.admin.newPost}</h1>
-        <p className="text-gray-500 mt-1">{t.admin.newPostDesc}</p>
+        <p className="text-gray-500 mt-1">{t.admin?.newPostDescBlocks || t.admin.newPostDesc}</p>
       </div>
 
       {/* Success Message */}
@@ -237,153 +266,141 @@ const CreatePost = () => {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Form */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Text Content */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                {t.admin.postText}
-              </label>
-              <textarea
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={5}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#dc9859] focus:border-[#dc9859] focus:outline-none transition-all resize-none"
-                placeholder={t.admin.writeSomething}
-              />
-              <p className="text-xs text-gray-400 mt-1 text-right">
-                {text.length} {t.admin.characters}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        {/* Editor (3 cols) */}
+        <div className="lg:col-span-3 space-y-4">
+          {/* Block Toolbar */}
+          <BlockToolbar onAddBlock={addBlock} />
+
+          {/* Block list */}
+          {blocks.length === 0 && (
+            <div className="bg-gray-50 rounded-xl p-8 text-center border-2 border-dashed border-gray-200">
+              <p className="text-gray-400 text-sm">
+                {t.admin?.noBlocksYet || 'Clique nos botões acima para adicionar blocos de conteúdo'}
               </p>
             </div>
+          )}
 
-            {/* Image Upload */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                <Image className="w-4 h-4 inline mr-2" />
-                {t.admin.imagesLabel}
-              </label>
-
-              {/* Upload Zone */}
-              <div
-                className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#dc9859] transition-colors cursor-pointer"
-                onClick={() => fileInputRef.current?.click()}
-              >
-                <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p className="text-sm text-gray-600">
-                  {t.admin.addImages}
-                </p>
-                <p className="text-xs text-gray-400 mt-1">
-                  {t.admin.imageFormats}
-                </p>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  onChange={handleImageUpload}
-                  className="hidden"
-                />
-              </div>
-
-              {/* Error */}
-              {errors.images && (
-                <p className="text-red-500 text-xs mt-2">{errors.images}</p>
-              )}
-
-              {/* Image Previews */}
-              {images.length > 0 && (
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  {images.map((img) => (
-                    <div key={img.id} className="relative group">
-                      <img
-                        src={img.data}
-                        alt={img.name}
-                        className="w-full h-24 object-cover rounded-lg"
-                      />
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {blocks.map((block, index) => {
+              const BlockIcon = blockTypeIcons[block.type];
+              return (
+                <div
+                  key={block.id}
+                  className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden"
+                >
+                  {/* Block header */}
+                  <div className="flex items-center justify-between px-4 py-2 bg-gray-50 border-b border-gray-200">
+                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                      <BlockIcon className="w-4 h-4" />
+                      <span className="font-medium">
+                        {t.admin?.[`block${block.type.charAt(0).toUpperCase() + block.type.slice(1)}`] || blockTypeLabels[block.type]}
+                      </span>
+                      <span className="text-xs text-gray-400">#{index + 1}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
                       <button
                         type="button"
-                        onClick={() => removeImage(img.id)}
-                        className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        onClick={() => moveBlock(block.id, 'up')}
+                        disabled={index === 0}
+                        className="p-1 text-gray-400 hover:text-gray-600 disabled:opacity-30 transition-colors"
+                        title="Mover para cima"
                       >
-                        <X className="w-4 h-4" />
+                        <ChevronUp className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveBlock(block.id, 'down')}
+                        disabled={index === blocks.length - 1}
+                        className="p-1 text-gray-400 hover:text-gray-600 disabled:opacity-30 transition-colors"
+                        title="Mover para baixo"
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => removeBlock(block.id)}
+                        className="p-1 text-red-400 hover:text-red-600 transition-colors ml-1"
+                        title="Remover bloco"
+                      >
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                  </div>
 
-            {/* Video URL */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                <Video className="w-4 h-4 inline mr-2" />
-                {t.admin.videoYoutube}
-              </label>
-              <div className="relative">
-                <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  type="url"
-                  value={videoUrl}
-                  onChange={(e) => handleVideoUrlChange(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#dc9859] focus:border-[#dc9859] focus:outline-none transition-all"
-                  placeholder="https://youtube.com/watch?v=..."
-                />
-              </div>
-              {errors.video && (
-                <p className="text-red-500 text-xs mt-2">{errors.video}</p>
-              )}
-              {videoUrl && getVideoEmbedUrl(videoUrl) && (
-                <p className="text-green-600 text-xs mt-2 flex items-center gap-1">
-                  <CheckCircle className="w-4 h-4" />
-                  {t.admin.validUrl}
-                </p>
-              )}
-            </div>
+                  {/* Block editor content */}
+                  <div className="p-4">
+                    {renderBlockEditor(block)}
+                    {blockErrors[block.id] && (
+                      <p className="text-red-500 text-xs mt-2">{blockErrors[block.id]}</p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
 
             {/* Actions */}
-            <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
-              <button
-                type="button"
-                onClick={() => setShowPreview(!showPreview)}
-                className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
-              >
-                <Eye className="w-5 h-5" />
-                {showPreview ? t.admin.hide : t.admin.preview}
-              </button>
+            {blocks.length > 0 && (
+              <div className="flex items-center gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setShowPreview(!showPreview)}
+                  className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  <Eye className="w-5 h-5" />
+                  {showPreview ? t.admin.hide : t.admin.preview}
+                </button>
 
-              <button
-                type="submit"
-                disabled={isLoading || success}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-[#dc9859] hover:bg-[#c88847] disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors"
-              >
-                {isLoading ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    {t.admin.publishing}
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-5 h-5" />
-                    {t.admin.publish}
-                  </>
-                )}
-              </button>
-            </div>
+                <button
+                  type="submit"
+                  disabled={isLoading || success}
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-[#dc9859] hover:bg-[#c88847] disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors"
+                >
+                  {isLoading ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      {t.admin.publishing}
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-5 h-5" />
+                      {t.admin.publish}
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </form>
         </div>
 
-        {/* Preview Panel */}
-        <div className={`${showPreview ? 'block' : 'hidden lg:block'}`}>
+        {/* Preview Panel (2 cols) */}
+        <div className={`lg:col-span-2 ${showPreview ? 'block' : 'hidden lg:block'}`}>
           <div className="sticky top-24">
             <h3 className="text-sm font-medium text-gray-500 mb-3">{t.admin.previewTitle}</h3>
-            {(text || images.length > 0 || videoUrl) ? (
-              <PostPreview />
+            {previewBlocks.length > 0 ? (
+              <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                {/* Preview header */}
+                <div className="p-4 border-b border-gray-100">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-[#dc9859] rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">CGC</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900 text-sm">{t.admin.copiaGroupCompanies}</p>
+                      <p className="text-xs text-gray-500">{t.feed.justNow}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Preview blocks */}
+                {previewBlocks.map((block) => (
+                  <BlockRenderer key={block.id} block={block} />
+                ))}
+              </div>
             ) : (
               <div className="bg-gray-100 rounded-xl p-8 text-center">
                 <Eye className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p className="text-gray-400">
+                <p className="text-gray-400 text-sm">
                   {t.admin.addContent}
                 </p>
               </div>

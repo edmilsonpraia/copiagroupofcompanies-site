@@ -1,44 +1,28 @@
-// Admin password - change this to your desired password
-const ADMIN_PASSWORD = 'CGC@Admin2024';
-const SESSION_KEY = 'cgc_admin_session';
-const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+// Admin authentication using PHP backend API
+import { loginAPI, checkAuthAPI, logoutAPI, getSessionInfoAPI } from './apiClient';
 
 /**
  * Attempt to login with password
  * @param {string} password - Password to validate
- * @returns {boolean} True if login successful
+ * @returns {Promise<boolean>} True if login successful
  */
-export const login = (password) => {
-  if (password === ADMIN_PASSWORD) {
-    const session = {
-      authenticated: true,
-      loginTime: new Date().toISOString(),
-      expiresAt: new Date(Date.now() + SESSION_DURATION).toISOString()
-    };
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+export const login = async (password) => {
+  try {
+    await loginAPI(password);
     return true;
+  } catch (error) {
+    console.error('Login error:', error);
+    return false;
   }
-  return false;
 };
 
 /**
  * Check if admin is currently authenticated
- * @returns {boolean} True if authenticated and session is valid
+ * @returns {Promise<boolean>} True if authenticated and session is valid
  */
-export const isAuthenticated = () => {
+export const isAuthenticated = async () => {
   try {
-    const data = localStorage.getItem(SESSION_KEY);
-    if (!data) return false;
-
-    const session = JSON.parse(data);
-
-    // Check if session has expired
-    if (new Date(session.expiresAt) < new Date()) {
-      logout();
-      return false;
-    }
-
-    return session.authenticated === true;
+    return await checkAuthAPI();
   } catch (error) {
     console.error('Error checking authentication:', error);
     return false;
@@ -47,41 +31,34 @@ export const isAuthenticated = () => {
 
 /**
  * Logout and clear session
+ * @returns {Promise<void>}
  */
-export const logout = () => {
-  localStorage.removeItem(SESSION_KEY);
+export const logout = async () => {
+  try {
+    await logoutAPI();
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
 };
 
 /**
  * Get session info
- * @returns {Object|null} Session info or null if not authenticated
+ * @returns {Promise<Object|null>} Session info or null if not authenticated
  */
-export const getSessionInfo = () => {
+export const getSessionInfo = async () => {
   try {
-    const data = localStorage.getItem(SESSION_KEY);
-    if (!data) return null;
-
-    const session = JSON.parse(data);
-    if (!isAuthenticated()) return null;
-
-    return {
-      loginTime: session.loginTime,
-      expiresAt: session.expiresAt,
-      remainingTime: new Date(session.expiresAt) - new Date()
-    };
+    return await getSessionInfoAPI();
   } catch (error) {
+    console.error('Error getting session info:', error);
     return null;
   }
 };
 
 /**
- * Extend session by another 24 hours
+ * Extend session (handled automatically by backend on each request)
  */
 export const extendSession = () => {
-  if (isAuthenticated()) {
-    const data = localStorage.getItem(SESSION_KEY);
-    const session = JSON.parse(data);
-    session.expiresAt = new Date(Date.now() + SESSION_DURATION).toISOString();
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-  }
+  // Session is automatically extended on each backend request
+  // No action needed on frontend
+  return Promise.resolve();
 };

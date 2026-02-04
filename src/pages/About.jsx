@@ -16,6 +16,7 @@ import {
   Compass,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from '../context/LanguageContext';
 import { team, pcaData } from "../data/team";
 // Simulated assets - replace with your actual imports
 import about from "../assets/sobreNos.jpg";
@@ -110,6 +111,7 @@ const About = () => {
   const [selectedMember, setSelectedMember] = useState(null);
   const [showPcaBiography, setShowPcaBiography] = useState(false);
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   // Simulação de carregamento para elementos da página
   useEffect(() => {
@@ -120,135 +122,35 @@ const About = () => {
 
   // Valores baseados no PDF
   const values = [
-    {
-      title: "Resiliência",
-      description:
-        "Capacidade de superar desafios e adaptar-se às mudanças do mercado com determinação.",
-      icon: Shield,
-    },
-    {
-      title: "Aposta em Jovens Talentos",
-      description:
-        "Investimento no desenvolvimento e valorização da nova geração de profissionais.",
-      icon: Users,
-    },
-    {
-      title: "Gratidão",
-      description:
-        "Reconhecimento e valorização de todos os que contribuem para o nosso sucesso.",
-      icon: Heart,
-    },
-    {
-      title: "Inovação",
-      description:
-        "Busca constante por soluções criativas e tecnologias avançadas para nossos clientes.",
-      icon: Lightbulb,
-    },
-    {
-      title: "Excelência",
-      description:
-        "Compromisso com os mais altos padrões de qualidade e desempenho em tudo que fazemos.",
-      icon: Award,
-    },
-    {
-      title: "Transparência",
-      description:
-        "Conduta ética e comunicação clara em todas as nossas operações e relacionamentos.",
-      icon: Eye,
-    },
-    {
-      title: "Flexibilidade",
-      description:
-        "Capacidade de adaptação às necessidades específicas de cada projectos e cliente.",
-      icon: Target,
-    },
-    {
-      title: "Sustentabilidade",
-      description:
-        "Desenvolvimento responsável com foco no futuro das próximas gerações.",
-      icon: Compass,
-    },
-    {
-      title: "Persistência",
-      description:
-        "Determinação para superar obstáculos e alcançar objetivos de longo prazo.",
-      icon: CheckCircle,
-    },
-    {
-      title: "Otimismo",
-      description:
-        "Visão positiva do futuro e confiança na capacidade de transformar desafios em oportunidades.",
-      icon: Star,
-    },
+    { title: t.about.valuesData.resilience.title, description: t.about.valuesData.resilience.desc, icon: Shield },
+    { title: t.about.valuesData.youngTalents.title, description: t.about.valuesData.youngTalents.desc, icon: Users },
+    { title: t.about.valuesData.gratitude.title, description: t.about.valuesData.gratitude.desc, icon: Heart },
+    { title: t.about.valuesData.innovation.title, description: t.about.valuesData.innovation.desc, icon: Lightbulb },
+    { title: t.about.valuesData.excellence.title, description: t.about.valuesData.excellence.desc, icon: Award },
+    { title: t.about.valuesData.transparency.title, description: t.about.valuesData.transparency.desc, icon: Eye },
+    { title: t.about.valuesData.flexibility.title, description: t.about.valuesData.flexibility.desc, icon: Target },
+    { title: t.about.valuesData.sustainability.title, description: t.about.valuesData.sustainability.desc, icon: Compass },
+    { title: t.about.valuesData.persistence.title, description: t.about.valuesData.persistence.desc, icon: CheckCircle },
+    { title: t.about.valuesData.optimism.title, description: t.about.valuesData.optimism.desc, icon: Star },
   ];
 
   const timelineEvents = [
-    {
-      year: 2015,
-      title: "Fundação da COPIA Group",
-      description:
-        "Criação da empresa com sede no Estaleiro Imbondeiro, Talatona, estabelecendo as bases para o crescimento futuro",
-    },
-    {
-      year: 2018,
-      title: "Consolidação no Mercado",
-      description:
-        "Estabelecimento como referência nacional em fiscalização de obras civis e tecnologias de construção",
-    },
-    {
-      year: 2023,
-      title: "Consórcio AIBC",
-      description:
-        "Liderança no consórcio de fiscalização do Aproveitamento Hidroelétrico de Caculo Cabaça",
-    },
-    {
-      year: 2025,
-      title: "Expansão de Serviços",
-      description:
-        "Ampliação para magnetometria, gravimetria e controle de qualidade sísmica onshore",
-    },
+    { year: 2015, title: t.about.timelineData.t2015.title, description: t.about.timelineData.t2015.desc },
+    { year: 2018, title: t.about.timelineData.t2018.title, description: t.about.timelineData.t2018.desc },
+    { year: 2023, title: t.about.timelineData.t2023.title, description: t.about.timelineData.t2023.desc },
+    { year: 2025, title: t.about.timelineData.t2025.title, description: t.about.timelineData.t2025.desc },
   ];
 
   const businessAreas = [
-    {
-      title: "Fiscalização de Obras Civis",
-      description:
-        "Supervisão, monitoramento e gestão de obras, incluindo projectos estratégicos como a barragem Caculo Cabaça, garantindo qualidade e conformidade com normas técnicas.",
-      icon: CheckCircle,
-    },
-    {
-      title: "Topografia e Geociências",
-      description:
-        "Serviços especializados em levantamentos topográficos, magnetometria e gravimetria, apoiando projectos de engenharia energética e geológica.",
-      icon: Target,
-    },
-    {
-      title: "Controle de Qualidade Sísmica",
-      description:
-        "Supervisão de procedimentos técnicos, operacionais e de segurança em campanhas sísmicas onshore, com foco na aquisição de dados de alta qualidade.",
-      icon: Award,
-    },
+    { title: t.about.businessAreas.supervision.title, description: t.about.businessAreas.supervision.desc, icon: CheckCircle },
+    { title: t.about.businessAreas.topography.title, description: t.about.businessAreas.topography.desc, icon: Target },
+    { title: t.about.businessAreas.seismic.title, description: t.about.businessAreas.seismic.desc, icon: Award },
   ];
 
   // Mensagem do PCA
   const pcaMessage = {
-    intro:
-      "Caros colaboradores, parceiros e todos que caminham connosco; Na CGC, não temos apenas uma Missão, temos uma Visão e um conjunto de Valores que nos definem e que se reflectem no que entregamos aos nossos clientes e à sociedade.",
-    fullMessage: `A nossa missão não é um propósito estático. É o compromisso de desenvolver soluções e tecnologias de construção com rigor técnico, profissionalismo e que respondam às necessidades dos nossos clientes, contribuindo para o progresso do nosso País.
-
-A nossa visão é uma janela ao futuro: ela resume-se à vontade de ir além do presente. O nosso futuro começa agora, e é com como trabalhamos hoje que impactamos positivamente o amanhã.
-
-Somos uma empresa construída com resiliência, respeito, excelência e inovação. Acreditamos nos jovens talentos, valorizamos o espírito de equipa e cultivamos o profissionalismo como pilares fundamentais da nossa actuação. A confiança dos nossos clientes e parceiros é fruto do empenho colectivo e da busca contínua pela melhoria da qualidade dos nossos serviços.
-
-Na CGC, somos especialistas em fiscalização de obras civis de grande impacto, aproveitando a nossa experiência em projectos de engenharia internacionais. Oferecemos serviços de controlo de qualidade para todas as fases de campanhas sísmicas, garantindo rigor técnico, operacional e de segurança, e impulsionamos as geociências em Angola com as nossas soluções avançadas de magnetometria e gravimetria. Estamos prontos para ser um parceiro activo na cadeia de valor do sector petrolífero nacional, especialmente nas actividades de aquisição sísmica onshore.
-
-A entrega responsável e eficiente é reflexo de uma cultura organizacional sólida, guiada por princípios que vão além de palavras, são vividos e aplicados diariamente.
-
-Este compromisso é um convite a todos: que continuemos a transformar palavras em acções, desafios em oportunidades e compromisso em resultados concretos.
-
-Obrigado por fazer parte desta jornada connosco. O futuro constrói-se todos os dias, e ele está nas nossas mãos.
-
-CGC – Construindo sonhos, fiscalizando o futuro!`,
+    intro: t.about.pcaIntro,
+    fullMessage: t.about.pcaFullMessage,
   };
 
   return (
@@ -269,19 +171,17 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
             <div className="max-w-3xl">
               <AnimatedSection animation="fadeInUp" delay={0.2}>
                 <div className="inline-block px-4 py-2 bg-[#dc9859]/90 text-white text-sm font-medium rounded-full mb-3 backdrop-blur-sm">
-                  Conheça Nossa Empresa
+                  {t.about.knowOurCompany}
                 </div>
               </AnimatedSection>
               <AnimatedSection animation="fadeInUp" delay={0.4}>
                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                  Sobre a <span className="text-[#dc9859]">COPIA Group</span>
+                  {t.about.aboutThe} <span className="text-[#dc9859]">COPIA Group</span>
                 </h1>
               </AnimatedSection>
               <AnimatedSection animation="fadeInUp" delay={0.6}>
                 <p className="text-lg text-gray-200 max-w-2xl mb-6">
-                  Grupo empresarial de direito angolano, consolidado como
-                  referência nacional em fiscalização de obras civis e
-                  tecnologias de construção.
+                  {t.about.heroDesc}
                 </p>
               </AnimatedSection>
               <AnimatedSection animation="fadeInUp" delay={0.8}>
@@ -294,7 +194,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     }}
                     className="px-6 py-3 bg-[#dc9859] text-white rounded-lg hover:bg-[#b37a47] transition-colors flex items-center gap-2 group"
                   >
-                    <span>Conheça Nossa História</span>
+                    <span>{t.about.knowOurHistory}</span>
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
@@ -339,39 +239,27 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
                 <h2 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">
-                  Apresentação Institucional
+                  {t.about.institutionalPresentation}
                 </h2>
               </div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">
                 COPIA Group of Companies, S.A.
               </h2>
               <p className="text-lg text-gray-700 mb-6">
-                A COPIA Group of Companies, S.A. (CGC) é um grupo empresarial de
-                direito angolano, fundado em 2015, com sede em Talatona, no
-                Estaleiro Imbondeiro. Consolidada como uma referência nacional,
-                a empresa atua com excelência no setor da Fiscalização de Obras
-                Civis e Tecnologias de Construção, Gestão de Projectos, voltadas
-                para o desenvolvimento de infraestruturas sustentáveis em
-                Angola.
+                {t.about.companyOverviewP1}
               </p>
 
               <p className="text-lg text-gray-700 mb-6">
-                Desde a sua fundação, a CGC tem-se distinguido por uma proposta
-                de valor abrangente, dirigida aos diversos setores da sociedade
-                angolana, com foco na inovação, na eficiência e na geração de
-                resultados concretos.
+                {t.about.companyOverviewP2}
               </p>
 
               <div className="p-6 bg-gray-50 rounded-xl border border-gray-100 mb-6 hover:shadow-lg transition-shadow duration-300">
                 <h3 className="text-xl font-semibold mb-3 text-gray-900 flex items-center gap-2">
                   <Target className="w-6 h-6 text-[#dc9859]" />
-                  Compromisso com a Excelência
+                  {t.about.commitmentToExcellence}
                 </h3>
                 <p className="text-gray-700">
-                  A empresa é liderada por uma equipa jovem, dinâmica e
-                  altamente qualificada, comprometida com uma visão de longo
-                  prazo e com a construção de uma Angola mais moderna,
-                  resiliente e competitiva.
+                  {t.about.commitmentDesc}
                 </p>
               </div>
 
@@ -381,7 +269,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     <CheckCircle className="w-5 h-5 text-[#dc9859]" />
                   </div>
                   <span className="text-gray-700">
-                    Fundada em 2015 - Sede no Estaleiro Imbondeiro
+                    {t.about.founded2015}
                   </span>
                 </li>
                 <li className="flex items-center gap-3 group">
@@ -389,7 +277,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     <CheckCircle className="w-5 h-5 text-[#dc9859]" />
                   </div>
                   <span className="text-gray-700">
-                    Referência nacional em fiscalização de obras
+                    {t.about.nationalReference}
                   </span>
                 </li>
                 <li className="flex items-center gap-3 group">
@@ -397,7 +285,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     <CheckCircle className="w-5 h-5 text-[#dc9859]" />
                   </div>
                   <span className="text-gray-700">
-                    Foco em infraestruturas sustentáveis
+                    {t.about.sustainableInfrastructure}
                   </span>
                 </li>
               </ul>
@@ -419,16 +307,15 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
               <span className="text-sm font-medium text-[#dc9859]">
-                Nosso Propósito
+                {t.about.ourPurpose}
               </span>
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
             </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-6">
-              Missão & Visão
+              {t.about.missionAndVision}
             </h2>
             <p className="text-lg text-gray-700 mb-8">
-              Nosso compromisso com a excelência e o desenvolvimento sustentável
-              de Angola
+              {t.about.missionVisionSubtitle}
             </p>
           </AnimatedSection>
 
@@ -442,13 +329,9 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                   <Target className="w-8 h-8 text-white" />
                 </div>
 
-                <h3 className="text-2xl font-bold mb-4">Nossa Missão</h3>
+                <h3 className="text-2xl font-bold mb-4">{t.about.ourMission}</h3>
                 <p className="text-white/90 leading-relaxed">
-                  Construir um legado de excelência na fiscalização de obras,
-                  tecnologias de construção e consultoria, impulsionando a
-                  inovação, a eficiência, a promoção do crescimento sustentável
-                  e da responsabilidade socioambiental, gerando valor contínuo
-                  para as nossas partes interessadas.
+                  {t.about.missionText}
                 </p>
               </div>
               <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-white/10 rounded-full"></div>
@@ -462,12 +345,9 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                 <div className="w-16 h-16 bg-[#dc9859]/10 rounded-full flex items-center justify-center mb-6">
                   <Eye className="w-8 h-8 text-[#dc9859]" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">Nossa Missão</h3>
+                <h3 className="text-2xl font-bold mb-4">{t.about.ourVision}</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Ser a principal referência em fiscalização de obras a nível
-                  regional, promovendo soluções inovadoras e sustentáveis que
-                  impulsionem o crescimento responsável e o desenvolvimento da
-                  infraestrutura no continente.
+                  {t.about.visionText}
                 </p>
               </div>
               <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-[#dc9859]/5 rounded-full"></div>
@@ -483,15 +363,15 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
               <span className="text-sm font-medium text-[#dc9859]">
-                O Que Nos Define
+                {t.about.whatDefinesUs}
               </span>
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-              Nossos Valores
+              {t.about.ourValues}
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Princípios que fundamentam nossa atuação e compromisso com Angola
+              {t.about.valuesPrinciples}
             </p>
           </AnimatedSection>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -537,16 +417,15 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
               <span className="text-sm font-medium text-[#dc9859]">
-                Áreas de Atuação
+                {t.about.areasOfExpertise}
               </span>
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
             </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-6">
-              Especialidades e Serviços
+              {t.about.specialtiesAndServices}
             </h2>
             <p className="text-lg text-gray-700">
-              Soluções especializadas que impulsionam o desenvolvimento de
-              infraestruturas sustentáveis
+              {t.about.specialtiesDescription}
             </p>
           </AnimatedSection>
 
@@ -580,12 +459,12 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
               <span className="text-sm font-medium text-[#dc9859]">
-                Liderança
+                {t.about.leadership}
               </span>
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-              Mensagem do Presidente do Conselho de Administração
+              {t.about.pcaTitle}
             </h2>
           </AnimatedSection>
 
@@ -608,16 +487,16 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     Adilson Mangueira Nelumba
                   </h4>
                   <p className="text-[#dc9859] font-medium text-base mb-4">
-                    Presidente do Conselho de Administração
+                    {t.about.pcaBoardChairman}
                   </p>
                   <div className="flex flex-wrap justify-center gap-2 mb-4">
                     <div className="flex items-center gap-2 px-3 py-1 bg-gray-100 rounded-full text-sm">
                       <Award className="w-4 h-4 text-[#dc9859]" />
-                      <span>Visão Estratégica</span>
+                      <span>{t.about.strategicVision}</span>
                     </div>
                     <div className="flex items-center gap-2 px-3 py-1 bg-gray-100 rounded-full text-sm">
                       <Users className="w-4 h-4 text-[#dc9859]" />
-                      <span>Liderança</span>
+                      <span>{t.about.leadership}</span>
                     </div>
                   </div>
 
@@ -625,7 +504,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     onClick={() => setShowPcaBiography(true)}
                     className="inline-flex items-center gap-2 px-4 py-2 bg-[#dc9859]/10 hover:bg-[#dc9859]/20 text-[#dc9859] rounded-lg transition-colors group/btn"
                   >
-                    <span className="text-sm font-medium">Ver Biografia</span>
+                    <span className="text-sm font-medium">{t.about.viewBiography}</span>
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </button>
                 </div>
@@ -654,13 +533,13 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                       </div>
                       <div className="mt-6 text-right">
                         <p className="text-base font-semibold text-[#dc9859] mb-2">
-                          Com gratidão,
+                          {t.about.withGratitude}
                         </p>
                         <p className="text-base font-bold text-gray-900">
                           Adilson Mangueira Nelumba
                         </p>
                         <p className="text-sm text-gray-600">
-                          Presidente do Conselho de Administração
+                          {t.about.pcaBoardChairman}
                         </p>
                       </div>
                     </div>
@@ -671,7 +550,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                         className="group inline-flex items-center gap-2 px-6 py-3 bg-[#dc9859] hover:bg-[#b37a47] text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                       >
                         <span>
-                          {isExpanded ? "Ler menos" : "Continuar leitura"}
+                          {isExpanded ? t.about.readLess : t.about.continueReading}
                         </span>
                         {isExpanded ? (
                           <ChevronUp className="w-5 h-5 group-hover:-translate-y-1 transition-transform" />
@@ -695,21 +574,20 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
               <span className="text-sm font-medium text-[#dc9859]">
-                Nossa Equipa
+                {t.about.ourTeam}
               </span>
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-              Administração
+              {t.about.administration}
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Profissionais qualificados dedicados ao crescimento e
-              desenvolvimento de Angola.
+              {t.about.teamDesc}
             </p>
           </AnimatedSection>
 
           {/* Team Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-16">
+          <div className="flex flex-wrap justify-center gap-8 mb-16">
             {team.map((member, index) => (
               <AnimatedSection
                 key={index}
@@ -722,7 +600,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="w-full h-full object-fill group-hover:scale-110 transition-transform duration-700"
+                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
                       <div className="p-4 w-full">
@@ -739,7 +617,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                     onClick={() => setSelectedMember(member)}
                     className="inline-flex items-center gap-2 px-4 py-2 bg-[#dc9859]/10 hover:bg-[#dc9859]/20 text-[#dc9859] rounded-lg transition-colors group/btn"
                   >
-                    <span className="text-sm font-medium">Ver Biografia</span>
+                    <span className="text-sm font-medium">{t.about.viewBiography}</span>
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </button>
                 </div>
@@ -891,17 +769,15 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
               <span className="text-sm font-medium text-[#dc9859]">
-                Nossa Evolução
+                {t.about.ourEvolution}
               </span>
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
             </div>
             <h2 className="text-3xl font-bold text-center mb-4 text-gray-900">
-              Evolução e Expansão Corporativa
+              {t.about.corporateExpansion}
             </h2>
             <p className="text-gray-600 max-w-3xl mx-auto">
-              Nascida com o propósito de assegurar padrões elevados de
-              qualidade, transparência e rigor técnico, consolidando a reputação
-              junto de entidades públicas e privadas
+              {t.about.evolutionDescription}
             </p>
           </AnimatedSection>
 
@@ -956,10 +832,10 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
         <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
           <AnimatedSection animation="fadeInUp" className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Let's embrace the future together
+              {t.about.ctaTitle}
             </h2>
             <p className="text-xl text-white/90 mb-10 leading-relaxed">
-              Junte-se a nós na construção de um futuro próspero para Angola
+              {t.about.ctaSubtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
@@ -967,7 +843,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                 className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-colors group"
               >
                 <span className="flex items-center justify-center gap-2">
-                  Entre em Contacto
+                  {t.about.contactUs}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </button>
@@ -975,7 +851,7 @@ CGC – Construindo sonhos, fiscalizando o futuro!`,
                 onClick={() => navigate("/projects")}
                 className="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-colors"
               >
-                Conheça Nossos Projectos
+                {t.about.knowOurProjects}
               </button>
             </div>
           </AnimatedSection>

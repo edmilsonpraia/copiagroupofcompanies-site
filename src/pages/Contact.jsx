@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+ import React, { useState, useEffect, useRef } from "react";
 import {
   Mail,
   Phone,
@@ -468,16 +468,15 @@ const Contact = () => {
             <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
               <span className="text-sm font-medium text-[#dc9859]">
-                Estamos à sua disposição
+                {t.contact.atYourService}
               </span>
               <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Como Podemos Ajudar?
+              {t.contact.howCanWeHelp}
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Preencha o formulário abaixo e nossa equipa entrará em contacto
-              com você o mais breve possível
+              {t.contact.formDescription}
             </p>
           </AnimatedSection>
 
@@ -488,11 +487,10 @@ const Contact = () => {
                 <div className="bg-white p-8 rounded-xl shadow-lg mb-8 border border-gray-100 hover-lift">
                   <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
                     <FileText className="w-5 h-5 text-[#dc9859]" />
-                    Material Institucional
+                    {t.contact.institutionalMaterial}
                   </h3>
                   <p className="text-gray-600 mb-4">
-                    Baixe nossa brochura institucional e conheça mais sobre
-                    nossos serviços e capacidades.
+                    {t.contact.brochureDescription}
                   </p>
                   <button
                     onClick={() => {
@@ -505,12 +503,12 @@ const Contact = () => {
                     className="w-full px-4 py-3 bg-[#dc9859] text-white rounded-lg hover:bg-[#b37a47] transition-all duration-300 flex items-center justify-center gap-2 group hover-lift mb-6"
                   >
                     <Download className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                    <span>Baixar Brochura</span>
+                    <span>{t.contact.downloadBrochure}</span>
                   </button>
 
                   <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
                     <Globe className="w-5 h-5 text-[#dc9859]" />
-                    Redes Sociais
+                    {t.contact.socialMedia}
                   </h3>
                   <div className="flex gap-4 mb-8">
                     {socialMediaLinks.map((social) => (
@@ -528,31 +526,29 @@ const Contact = () => {
 
                   <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
                     <Calendar className="w-5 h-5 text-[#dc9859]" />
-                    Agende uma Visita
+                    {t.contact.scheduleVisit}
                   </h3>
                   <p className="text-gray-600 mb-4">
-                    Prefere conversar pessoalmente? Agende uma visita ao nosso
-                    escritório.
+                    {t.contact.scheduleVisitDescription}
                   </p>
                   <button className="w-full px-4 py-3 border border-[#dc9859] text-[#dc9859] rounded-lg hover:bg-[#dc9859] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group hover-lift">
-                    <span>Agendar Visita</span>
+                    <span>{t.contact.scheduleVisitButton}</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
 
                   <div className="mt-8">
                     <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
                       <Users className="w-5 h-5 text-[#dc9859]" />
-                      Carreiras
+                      {t.contact.careersSection}
                     </h3>
                     <p className="text-gray-600 mb-4">
-                      Interessado em fazer parte da nossa equipa? Confira nossas
-                      vagas disponíveis.
+                      {t.contact.careersDescription}
                     </p>
                     <a
                       href="/careers"
                       className="text-[#dc9859] font-medium hover:underline flex items-center gap-1 transition-all duration-300"
                     >
-                      Ver oportunidades
+                      {t.contact.viewOpportunities}
                       <ChevronRight className="w-4 h-4" />
                     </a>
                   </div>
@@ -574,7 +570,7 @@ const Contact = () => {
                       <CheckCircle className="w-8 h-8 text-green-600" />
                     </div>
                     <h3 className="text-xl font-bold text-green-800 mb-2">
-                      Mensagem Enviada!
+                      {t.contact.messageSent}
                     </h3>
                     <p className="text-green-700 mb-6">{formStatus.message}</p>
                     <button
@@ -594,7 +590,7 @@ const Contact = () => {
                       }}
                       className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors hover-lift"
                     >
-                      Enviar Nova Mensagem
+                      {t.contact.sendNewMessage}
                     </button>
                   </div>
                 ) : (
@@ -784,23 +780,22 @@ const Contact = () => {
               <Building className="w-8 h-8 text-[#dc9859]" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Vamos Construir Algo Juntos?
+              {t.contact.buildTogether}
             </h2>
             <p className="text-xl text-white/90 mb-10 leading-relaxed">
-              Entre em contacto para discutir como podemos ajudar no seu
-              Projecto e transformar suas ideias em realidade.
+              {t.contact.buildTogetherDesc}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-all duration-300 group hover-lift">
                 <span className="flex items-center justify-center gap-2">
-                  Agendar uma Reunião
+                  {t.contact.scheduleMeeting}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </button>
               <button className="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-all duration-300 hover-lift">
                 <span className="flex items-center justify-center gap-2">
                   <Mail className="w-4 h-4" />
-                  Enviar Email
+                  {t.contact.sendEmail}
                 </span>
               </button>
             </div>

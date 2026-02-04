@@ -19,6 +19,7 @@ import Barragem4 from '../assets/Barragem/847A0008.jpg';
 
 import sustentability from '../assets/pen-4969580_1920.jpg';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 
 // Componente do Modal de Imagem para a Galeria
@@ -101,6 +102,7 @@ const ImageModal = ({ isOpen, image, onClose, onNext, onPrev, totalImages, curre
 
 const NewsDetail = ({ newsId }) => {
     const navigate = useNavigate();
+    const { t } = useLanguage();
     const [isLoading, setIsLoading] = useState(true);
     const [isBookmarked, setIsBookmarked] = useState(false);
     const [shareTooltip, setShareTooltip] = useState(false);
@@ -428,15 +430,15 @@ const NewsDetail = ({ newsId }) => {
                     <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <X className="w-8 h-8 text-red-500" />
                     </div>
-                    <h2 className="text-2xl font-bold mb-2">Notícia não encontrada</h2>
-                    <p className="text-gray-600 mb-6">A notícia que você está procurando não existe ou foi removida.</p>
-                    <p className="text-sm text-gray-500 mb-4">ID solicitado: {currentNewsId}</p>
-                    <button 
+                    <h2 className="text-2xl font-bold mb-2">{t.news.noResults}</h2>
+                    <p className="text-gray-600 mb-6">{t.news.adjustSearch}</p>
+                    <p className="text-sm text-gray-500 mb-4">ID: {currentNewsId}</p>
+                    <button
                         onClick={() => handleNavigation('/news')}
                         className="inline-flex items-center gap-2 text-[#dc9859] font-medium"
                     >
                         <ArrowLeft className="w-5 h-5" />
-                        Voltar para a lista de notícias
+                        {t.news.backToNews}
                     </button>
                 </div>
             </div>
@@ -585,7 +587,7 @@ const NewsDetail = ({ newsId }) => {
                             className="inline-flex items-center text-white mb-6 hover:text-gray-200 transition-colors group"
                         >
                             <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
-                            Voltar para Notícias
+                            {t.news.backToNews}
                         </button>
                         
                         <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#dc9859]/90 text-white text-sm font-medium rounded-full mb-4 backdrop-blur-sm">
@@ -604,7 +606,7 @@ const NewsDetail = ({ newsId }) => {
                             </span>
                             <span className="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
                                 <Clock className="w-4 h-4" />
-                                {news.readTime} leitura
+                                {news.readTime} {t.news.readTime}
                             </span>
                             <span className="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
                                 <User className="w-4 h-4" />
@@ -648,7 +650,7 @@ const NewsDetail = ({ newsId }) => {
                                         </button>
                                         {shareTooltip && (
                                             <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">
-                                                Link copiado!
+                                                {t.news.linkCopied}
                                             </div>
                                         )}
                                     </div>
@@ -678,7 +680,7 @@ const NewsDetail = ({ newsId }) => {
                                     <div className="mb-8">
                                         <div className="flex items-center gap-2 mb-4">
                                             <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                            <h3 className="text-lg font-bold">Galeria de Imagens</h3>
+                                            <h3 className="text-lg font-bold">{t.news.imageGallery}</h3>
                                         </div>
                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                                             {news.gallery.map((image, index) => (
@@ -696,7 +698,7 @@ const NewsDetail = ({ newsId }) => {
                                                         <div className="p-3 w-full">
                                                             <span className="inline-flex items-center gap-2 text-white text-sm font-medium bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
                                                                 <Eye className="w-4 h-4" />
-                                                                Ver imagem
+                                                                {t.news.viewImage}
                                                             </span>
                                                         </div>
                                                     </div>
@@ -733,7 +735,7 @@ const NewsDetail = ({ newsId }) => {
                                 <div className="mt-8 pt-8 border-t">
                                     <div className="flex items-center gap-2 mb-4">
                                         <Share2 className="w-5 h-5 text-[#dc9859]" />
-                                        <h3 className="font-bold">Compartilhe esta notícia</h3>
+                                        <h3 className="font-bold">{t.news.shareNews}</h3>
                                     </div>
                                     <div className="flex gap-3">
                                         <button className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors hover:-translate-y-1 duration-300">
@@ -760,17 +762,17 @@ const NewsDetail = ({ newsId }) => {
                         <div className="mt-8 bg-white rounded-xl shadow-lg border border-gray-100 p-8">
                             <div className="flex items-center gap-2 mb-6">
                                 <MessageCircle className="w-5 h-5 text-[#dc9859]" />
-                                <h3 className="font-bold">Deixe seu comentário</h3>
+                                <h3 className="font-bold">{t.news.leaveComment}</h3>
                             </div>
                             <div className="mb-4">
                                 <textarea 
-                                    placeholder="Compartilhe seu pensamento sobre esta notícia..."
+                                    placeholder={t.news.commentPlaceholder}
                                     className="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#dc9859] focus:border-[#dc9859] outline-none transition-all h-32 resize-none"
                                 ></textarea>
                             </div>
                             <div className="flex justify-end">
                                 <button className="px-6 py-2 bg-[#dc9859] text-white rounded-lg hover:bg-[#b37a47] transition-colors flex items-center gap-2">
-                                    <span>Enviar</span>
+                                    <span>{t.news.sendComment}</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </button>
                             </div>
@@ -786,7 +788,7 @@ const NewsDetail = ({ newsId }) => {
                             <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6">
                                 <div className="flex items-center gap-2 mb-6">
                                     <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                    <h2 className="text-lg font-bold">Notícias Recentes</h2>
+                                    <h2 className="text-lg font-bold">{t.news.recentNews}</h2>
                                 </div>
                                 <div className="space-y-4">
                                     {Object.entries(newsData)
@@ -820,19 +822,19 @@ const NewsDetail = ({ newsId }) => {
                                 <div className="relative z-10">
                                     <div className="flex items-center gap-2 mb-4">
                                         <Bell className="w-5 h-5" />
-                                        <h2 className="text-lg font-bold">Newsletter</h2>
+                                        <h2 className="text-lg font-bold">{t.news.newsletter}</h2>
                                     </div>
                                     <p className="text-white/90 mb-6 text-sm">
-                                        Receba as últimas notícias e actualizações da COPIA Group diretamente no seu email.
+                                        {t.news.newsletterDesc}
                                     </p>
                                     <div className="space-y-3">
                                         <input
                                             type="email"
-                                            placeholder="Seu e-mail"
+                                            placeholder={t.news.yourEmail}
                                             className="w-full px-4 py-3 rounded-lg text-gray-900"
                                         />
                                         <button className="w-full px-4 py-3 bg-white text-[#673d1d] rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 group">
-                                            <span>Inscrever</span>
+                                            <span>{t.footer.subscribe}</span>
                                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                         </button>
                                     </div>
@@ -848,7 +850,7 @@ const NewsDetail = ({ newsId }) => {
                 <div className="container mx-auto px-4 md:px-8">
                     <div className="flex items-center gap-2 mb-12">
                         <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                        <h2 className="text-2xl font-bold">Mais Notícias</h2>
+                        <h2 className="text-2xl font-bold">{t.news.moreNews}</h2>
                     </div>
                     
                     <div className="grid md:grid-cols-3 gap-8">
@@ -886,7 +888,7 @@ const NewsDetail = ({ newsId }) => {
                                         </p>
                                         <div className="flex justify-end">
                                             <span className="inline-flex items-center gap-1 text-[#dc9859] font-medium text-sm group-hover:gap-2 transition-all">
-                                                Ler mais
+                                                {t.news.readMore}
                                                 <ArrowRight className="w-4 h-4" />
                                             </span>
                                         </div>
@@ -901,30 +903,30 @@ const NewsDetail = ({ newsId }) => {
                             onClick={() => handleNavigation('/news')}
                             className="inline-flex items-center gap-2 px-6 py-3 bg-[#dc9859]/10 text-[#dc9859] rounded-lg hover:bg-[#dc9859]/20 transition-colors font-medium"
                         >
-                            Ver Todas as Notícias
+                            {t.news.viewAllNews}
                             <ArrowRight className="w-5 h-5" />
                         </button>
                     </div>
                 </div>
             </section>
-            
+
             {/* CTA Section */}
             <section className="py-24 relative">
                 <div className="absolute inset-0 bg-[#673d1d] z-0">
                     <div className="absolute inset-0 bg-black/50 z-0"></div>
                     <img src={news.image} alt="Background" className="w-full h-full object-cover mix-blend-overlay opacity-30" />
                 </div>
-                
+
                 <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
                     <div className="max-w-3xl mx-auto">
                         <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6">
                             <PenSquare className="w-8 h-8 text-[#dc9859]" />
                         </div>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                            Let's embrace the future together
+                            {t.news.ctaTitle}
                         </h2>
                         <p className="text-xl text-white/90 mb-10 leading-relaxed">
-                            Acompanhe todas as novidades da COPIA Group of Companies e mantenha-se informado sobre nossos projectos e iniciativas.
+                            {t.news.ctaDescription}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <button
@@ -932,7 +934,7 @@ const NewsDetail = ({ newsId }) => {
                                 className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-colors group"
                             >
                                 <span className="flex items-center justify-center gap-2">
-                                    Ver Todas as Notícias
+                                    {t.news.viewAllNews}
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </span>
                             </button>
@@ -942,7 +944,7 @@ const NewsDetail = ({ newsId }) => {
                             >
                                 <span className="flex items-center justify-center gap-2">
                                     <Mail className="w-4 h-4" />
-                                    Entre em Contacto
+                                    {t.projects.contactUs}
                                 </span>
                             </button>
                         </div>

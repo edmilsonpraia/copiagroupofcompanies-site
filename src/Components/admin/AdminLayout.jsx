@@ -20,13 +20,17 @@ const AdminLayout = () => {
 
   // Check authentication on mount and route changes
   useEffect(() => {
-    if (!isAuthenticated()) {
-      navigate('/cgc-admin');
-    }
+    const checkAuth = async () => {
+      const authenticated = await isAuthenticated();
+      if (!authenticated) {
+        navigate('/cgc-admin');
+      }
+    };
+    checkAuth();
   }, [navigate, location.pathname]);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/cgc-admin');
   };
 

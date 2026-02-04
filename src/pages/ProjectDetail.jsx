@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import { 
     ArrowLeft, 
     MapPin, 
@@ -211,20 +212,21 @@ const getCategoryIcon = (category) => {
 };
 
 // Componente para obter o nome da categoria
-const getCategoryName = (category) => {
+const getCategoryName = (category, t) => {
+    if (!t) return category;
     switch (category) {
         case 'energy':
-            return 'Energia';
+            return t.projects.categoryEnergy;
         case 'supervision':
-            return 'Supervisão';
+            return t.projects.categorySupervision;
         case 'transport':
-            return 'Transporte';
+            return t.projects.categoryTransport;
         case 'geosciences':
-            return 'Geociências';
+            return t.projects.categoryGeosciences;
         case 'seismic':
-            return 'Sísmico';
+            return t.projects.categorySeismic;
         case 'topography':
-            return 'Topografia';
+            return t.projects.categoryTopography;
         default:
             return category;
     }
@@ -233,6 +235,7 @@ const getCategoryName = (category) => {
 const ProjectDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { t } = useLanguage();
     const [isLoading, setIsLoading] = useState(true);
     const [activeTab, setActiveTab] = useState('overview');
     const [isBookmarked, setIsBookmarked] = useState(false);
@@ -677,11 +680,11 @@ const ProjectDetail = () => {
                     <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <X className="w-8 h-8 text-red-500" />
                     </div>
-                    <h2 className="text-2xl font-bold mb-2">Projecto não encontrado</h2>
-                    <p className="text-gray-600 mb-6">O projectos que você está procurando não existe ou foi removido.</p>
+                    <h2 className="text-2xl font-bold mb-2">{t.projects.projectNotFound}</h2>
+                    <p className="text-gray-600 mb-6">{t.projects.projectNotFoundDesc}</p>
                     <Link to="/projects" className="inline-flex items-center gap-2 text-[#dc9859] font-medium">
                         <ArrowLeft className="w-5 h-5" />
-                        Voltar para a lista de projectos
+                        {t.projects.backToProjects}
                     </Link>
                 </div>
             </div>
@@ -831,13 +834,13 @@ const ProjectDetail = () => {
                             className="inline-flex items-center text-white mb-6 hover:text-gray-200 transition-colors group"
                         >
                             <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
-                            Voltar para Projectos
+                            {t.projects.backToProjects}
                         </Link>
                         
                         <div className="flex flex-wrap items-center gap-4 mb-6">
                             <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#dc9859]/90 text-white text-sm font-medium rounded-full backdrop-blur-sm">
                                 {getCategoryIcon(project.category)}
-                                {getCategoryName(project.category)}
+                                {getCategoryName(project.category, t)}
                             </div>
                             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-white text-sm font-medium rounded-full backdrop-blur-sm">
                                 <Clock className="w-4 h-4" />
@@ -857,28 +860,28 @@ const ProjectDetail = () => {
                             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
                                 <div className="flex items-center gap-2 text-white/80 text-sm mb-1">
                                     <MapPin className="w-4 h-4" />
-                                    Localização
+                                    {t.projects.location}
                                 </div>
                                 <div className="text-white font-semibold">{project.location}</div>
                             </div>
                             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
                                 <div className="flex items-center gap-2 text-white/80 text-sm mb-1">
                                     <Calendar className="w-4 h-4" />
-                                    Ano
+                                    {t.projects.year}
                                 </div>
                                 <div className="text-white font-semibold">{project.year}</div>
                             </div>
                             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
                                 <div className="flex items-center gap-2 text-white/80 text-sm mb-1">
                                     <Users className="w-4 h-4" />
-                                    Cliente
+                                    {t.projects.client}
                                 </div>
                                 <div className="text-white font-semibold">{project.client}</div>
                             </div>
                             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
                                 <div className="flex items-center gap-2 text-white/80 text-sm mb-1">
                                     <Clock className="w-4 h-4" />
-                                    Duração
+                                    {t.projects.duration}
                                 </div>
                                 <div className="text-white font-semibold">{project.duration}</div>
                             </div>
@@ -896,12 +899,12 @@ const ProjectDetail = () => {
                 <div className="container mx-auto px-4 md:px-8">
                     <div className="flex overflow-x-auto no-scrollbar">
                         {[
-                            { id: 'overview', label: 'Visão Geral', icon: FileText },
-                            { id: 'gallery', label: 'Galeria', icon: Camera },
-                            { id: 'specifications', label: 'Especificações', icon: Settings },
-                            { id: 'impact', label: 'Impacto', icon: TrendingUp },
-                            { id: 'team', label: 'Equipa', icon: Users },
-                            { id: 'timeline', label: 'Cronograma', icon: Clock }
+                            { id: 'overview', label: t.projects.overview, icon: FileText },
+                            { id: 'gallery', label: t.projects.gallery, icon: Camera },
+                            { id: 'specifications', label: t.projects.specifications, icon: Settings },
+                            { id: 'impact', label: t.projects.impact, icon: TrendingUp },
+                            { id: 'team', label: t.projects.teamTab, icon: Users },
+                            { id: 'timeline', label: t.projects.timeline, icon: Clock }
                         ].map((tab) => {
                             const Icon = tab.icon;
                             return (
@@ -935,7 +938,7 @@ const ProjectDetail = () => {
                                     <div className="flex items-center justify-between mb-6">
                                         <div className="flex items-center gap-2">
                                             <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                            <h2 className="text-2xl font-bold">Visão Geral</h2>
+                                            <h2 className="text-2xl font-bold">{t.projects.overview}</h2>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             {project.highlights.map((highlight, index) => (
@@ -1001,7 +1004,7 @@ const ProjectDetail = () => {
                                 <div className="flex items-center justify-between mb-6">
                                     <div className="flex items-center gap-2">
                                         <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                        <h2 className="text-2xl font-bold">Galeria do Projecto</h2>
+                                        <h2 className="text-2xl font-bold">{t.projects.projectGallery}</h2>
                                     </div>
                                     <span className="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-full">
                                         {project.gallery.length} imagens
@@ -1098,7 +1101,7 @@ const ProjectDetail = () => {
                             <section className="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
                                 <div className="flex items-center gap-2 mb-6">
                                     <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                    <h2 className="text-2xl font-bold">Especificações Técnicas</h2>
+                                    <h2 className="text-2xl font-bold">{t.projects.technicalSpecs}</h2>
                                 </div>
                                 
                                 <div className="space-y-8">
@@ -1150,7 +1153,7 @@ const ProjectDetail = () => {
                             <section className="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
                                 <div className="flex items-center gap-2 mb-6">
                                     <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                    <h2 className="text-2xl font-bold">Impacto e Benefícios</h2>
+                                    <h2 className="text-2xl font-bold">{t.projects.impactAndBenefits}</h2>
                                 </div>
                                 
                                 <p className="text-gray-600 mb-8 text-lg">
@@ -1210,7 +1213,7 @@ const ProjectDetail = () => {
                             <section className="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
                                 <div className="flex items-center gap-2 mb-6">
                                     <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                    <h2 className="text-2xl font-bold">Equipa do Projecto</h2>
+                                    <h2 className="text-2xl font-bold">{t.projects.projectTeam}</h2>
                                 </div>
                                 
                                 <p className="text-gray-600 mb-8 text-lg">
@@ -1245,7 +1248,7 @@ const ProjectDetail = () => {
                             <section className="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
                                 <div className="flex items-center gap-2 mb-6">
                                     <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                    <h2 className="text-2xl font-bold">Cronograma do Projecto</h2>
+                                    <h2 className="text-2xl font-bold">{t.projects.projectTimeline}</h2>
                                 </div>
                                 
                                 <div className="space-y-6">
@@ -1292,7 +1295,7 @@ const ProjectDetail = () => {
                             <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
                                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                                     <Building2 className="w-5 h-5 text-[#dc9859]" />
-                                    Ações Rápidas
+                                    {t.projects.quickActions}
                                 </h3>
                                 <div className="space-y-3">
                                     <button 
@@ -1304,7 +1307,7 @@ const ProjectDetail = () => {
                                         }`}
                                     >
                                         <span className="font-medium">
-                                            {isBookmarked ? 'Favoritado' : 'Favoritar'}
+                                            {isBookmarked ? t.projects.favorited : t.projects.favorite}
                                         </span>
                                         <Bookmark className={`w-5 h-5 ${isBookmarked ? 'fill-current' : ''}`} />
                                     </button>
@@ -1314,7 +1317,7 @@ const ProjectDetail = () => {
                                             onClick={() => handleShare('copy')}
                                             className="flex items-center justify-between w-full p-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
                                         >
-                                            <span className="font-medium">Compartilhar</span>
+                                            <span className="font-medium">{t.projects.share}</span>
                                             <Share2 className="w-5 h-5" />
                                         </button>
                                         {shareTooltip && (
@@ -1328,7 +1331,7 @@ const ProjectDetail = () => {
                                         to="/contact"
                                         className="flex items-center justify-between w-full p-3 bg-white text-gray-700 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200"
                                     >
-                                        <span className="font-medium">Fale Conosco</span>
+                                        <span className="font-medium">{t.projects.talkToUs}</span>
                                         <Mail className="w-5 h-5" />
                                     </Link>
                                 </div>
@@ -1338,7 +1341,7 @@ const ProjectDetail = () => {
                             <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
                                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                                     <Share2 className="w-5 h-5 text-[#dc9859]" />
-                                    Compartilhar Projecto
+                                    {t.projects.shareProject}
                                 </h3>
                                 <div className="flex gap-3">
                                     <button 
@@ -1372,24 +1375,24 @@ const ProjectDetail = () => {
                             <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
                                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                                     <FileText className="w-5 h-5 text-[#dc9859]" />
-                                    Detalhes do Projecto
+                                    {t.projects.projectDetailsLabel}
                                 </h3>
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                        <span className="text-gray-600">Status</span>
+                                        <span className="text-gray-600">{t.projects.status}</span>
                                         <span className="font-medium text-[#dc9859]">{project.status}</span>
                                     </div>
                                     <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                        <span className="text-gray-600">Cliente</span>
+                                        <span className="text-gray-600">{t.projects.client}</span>
                                         <span className="font-medium">{project.client}</span>
                                     </div>
                                     <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                                        <span className="text-gray-600">Duração</span>
+                                        <span className="text-gray-600">{t.projects.duration}</span>
                                         <span className="font-medium">{project.duration}</span>
                                     </div>
                                     <div className="flex justify-between items-center py-2">
-                                        <span className="text-gray-600">Categoria</span>
-                                        <span className="font-medium">{getCategoryName(project.category)}</span>
+                                        <span className="text-gray-600">{t.common.category}</span>
+                                        <span className="font-medium">{getCategoryName(project.category, t)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -1399,7 +1402,7 @@ const ProjectDetail = () => {
                                 <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
                                     <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                                         <Building2 className="w-5 h-5 text-[#dc9859]" />
-                                        Projectos Relacionados
+                                        {t.projects.relatedProjects}
                                     </h3>
                                     <div className="space-y-4">
                                         {relatedProjects.map((relatedProject) => (
@@ -1441,16 +1444,16 @@ const ProjectDetail = () => {
                                 <div className="relative z-10">
                                     <div className="flex items-center gap-2 mb-4">
                                         <Phone className="w-5 h-5" />
-                                        <h2 className="text-lg font-bold">Interessado?</h2>
+                                        <h2 className="text-lg font-bold">{t.projects.interested}</h2>
                                     </div>
                                     <p className="text-white/90 mb-6 text-sm">
-                                        Entre em contacto conosco para saber mais sobre este projectos e como podemos colaborar.
+                                        {t.projects.interestedDescription}
                                     </p>
                                     <Link
                                         to="/contact"
                                         className="w-full px-4 py-3 bg-white text-[#673d1d] rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 group"
                                     >
-                                        <span>Entre em Contacto</span>
+                                        <span>{t.projects.contactUs}</span>
                                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                     </Link>
                                 </div>
@@ -1466,17 +1469,17 @@ const ProjectDetail = () => {
                     <div className="absolute inset-0 bg-black/50 z-0"></div>
                     <img src={project.image} alt="Background" className="w-full h-full object-cover mix-blend-overlay opacity-30" />
                 </div>
-                
+
                 <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
                     <div className="max-w-4xl mx-auto">
                         <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6">
                             <Building2 className="w-8 h-8 text-[#dc9859]" />
                         </div>
                         <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-                            Let's embrace the future together
+                            {t.projects.ctaTitle}
                         </h2>
                         <p className="text-xl text-white/90 mb-10 leading-relaxed">
-                            Explore nossos projectos de engenharia e supervisão que estão moldando o futuro energético e industrial de Angola.
+                            {t.projects.ctaDescription}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <Link
@@ -1484,7 +1487,7 @@ const ProjectDetail = () => {
                                 className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-colors group"
                             >
                                 <span className="flex items-center justify-center gap-2">
-                                    Ver Todos os Projectos
+                                    {t.projects.viewAllProjects}
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </span>
                             </Link>
@@ -1494,7 +1497,7 @@ const ProjectDetail = () => {
                             >
                                 <span className="flex items-center justify-center gap-2">
                                     <Mail className="w-4 h-4" />
-                                    Entre em Contacto
+                                    {t.projects.contactUs}
                                 </span>
                             </Link>
                         </div>

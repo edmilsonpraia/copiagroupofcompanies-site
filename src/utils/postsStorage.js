@@ -1,18 +1,15 @@
-// Storage key for posts
-const POSTS_KEY = 'cgc_posts';
+// Posts storage using PHP backend API
+import { getPostsAPI, getPostAPI, createPostAPI, updatePostAPI, deletePostAPI } from './apiClient';
 
 /**
- * Get all posts from localStorage
- * @returns {Array} Array of posts sorted by date (newest first)
+ * Get all posts from backend
+ * @returns {Promise<Array>} Array of posts sorted by date (newest first)
  */
-export const getPosts = () => {
+export const getPosts = async () => {
   try {
-    const data = localStorage.getItem(POSTS_KEY);
-    if (!data) return [];
-    const parsed = JSON.parse(data);
-    return parsed.posts || [];
+    return await getPostsAPI();
   } catch (error) {
-    console.error('Error reading posts from localStorage:', error);
+    console.error('Error reading posts from backend:', error);
     return [];
   }
 };
@@ -20,56 +17,70 @@ export const getPosts = () => {
 /**
  * Get a single post by ID
  * @param {string} id - Post ID
- * @returns {Object|null} Post object or null if not found
+ * @returns {Promise<Object|null>} Post object or null if not found
  */
-export const getPost = (id) => {
-  const posts = getPosts();
-  return posts.find(p => p.id === id) || null;
+export const getPost = async (id) => {
+  try {
+    return await getPostAPI(id);
+  } catch (error) {
+    console.error('Error reading post:', error);
+    return null;
+  }
 };
 
 /**
  * Create a new post
  * @param {Object} postData - Post data (text, media)
- * @returns {Object} Created post with ID and timestamps
+ * @returns {Promise<Object>} Created post with ID and timestamps
  */
-export const createPost = (postData) => {
+export const createPost = async (postData) => {
   try {
-    const posts = getPosts();
-    const newPost = {
-      id: `post_${Date.now()}`,
+    const payload = {
       text: postData.text || '',
-      media: {
-        images: postData.images || [],
-        video: postData.video || null
-      },
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
+      images: postData.images || [],
+      video: postData.video || null
     };
 
-    posts.unshift(newPost); // Add to beginning (newest first)
-    localStorage.setItem(POSTS_KEY, JSON.stringify({ posts }));
-    return newPost;
+    // Include content blocks if present
+    if (postData.contentBlocks && postData.contentBlocks.length > 0) {
+      payload.contentBlocks = postData.contentBlocks;
+    }
+
+    // Include media if present (for block-based posts)
+    if (postData.media) {
+      payload.media = postData.media;
+    }
+
+    return await createPostAPI(payload);
   } catch (error) {
     console.error('Error creating post:', error);
-    throw new Error('Não foi possível criar o post. Verifique o espaço disponível.');
+    throw new Error('Não foi possível criar o post. Verifique a conexão.');
+  }
+};
+
+/**
+ * Update an existing post
+ * @param {string} id - Post ID
+ * @param {Object} postData - Updated post data
+ * @returns {Promise<Object>} Updated post
+ */
+export const updatePost = async (id, postData) => {
+  try {
+    return await updatePostAPI(id, postData);
+  } catch (error) {
+    console.error('Error updating post:', error);
+    throw new Error('Não foi possível atualizar o post.');
   }
 };
 
 /**
  * Delete a post by ID
  * @param {string} id - Post ID to delete
- * @returns {boolean} True if deleted, false if not found
+ * @returns {Promise<boolean>} True if deleted, false if not found
  */
-export const deletePost = (id) => {
+export const deletePost = async (id) => {
   try {
-    const posts = getPosts();
-    const filteredPosts = posts.filter(p => p.id !== id);
-
-    if (filteredPosts.length === posts.length) {
-      return false; // Post not found
-    }
-
-    localStorage.setItem(POSTS_KEY, JSON.stringify({ posts: filteredPosts }));
+    await deletePostAPI(id);
     return true;
   } catch (error) {
     console.error('Error deleting post:', error);
@@ -79,36 +90,43 @@ export const deletePost = (id) => {
 
 /**
  * Clear all posts (admin function)
+ * Note: This would require a backend endpoint, not implemented yet
  */
-export const clearAllPosts = () => {
-  localStorage.removeItem(POSTS_KEY);
+export const clearAllPosts = async () => {
+  console.warn('clearAllPosts: Not implemented on backend. Delete posts individually.');
+  return false;
 };
 
 /**
  * Get storage usage info
- * @returns {Object} Storage info with used bytes and percentage
+ * Note: With backend storage, this is less relevant but kept for compatibility
+ * @returns {Promise<Object>} Storage info placeholder
  */
-export const getStorageInfo = () => {
+export const getStorageInfo = async () => {
   try {
-    const data = localStorage.getItem(POSTS_KEY) || '';
-    const usedBytes = new Blob([data]).size;
-    const maxBytes = 5 * 1024 * 1024; // 5MB approximate limit
+    const posts = await getPosts();
+    const dataSize = JSON.stringify(posts).length;
 
     return {
-      usedBytes,
-      maxBytes,
-      usedMB: (usedBytes / (1024 * 1024)).toFixed(2),
-      percentage: ((usedBytes / maxBytes) * 100).toFixed(1)
+      usedBytes: dataSize,
+      maxBytes: 50 * 1024 * 1024, // 50MB placeholder for backend
+      usedMB: (dataSize / (1024 * 1024)).toFixed(2),
+      percentage: ((dataSize / (50 * 1024 * 1024)) * 100).toFixed(1)
     };
   } catch (error) {
-    return { usedBytes: 0, maxBytes: 5242880, usedMB: '0', percentage: '0' };
+    return { usedBytes: 0, maxBytes: 52428800, usedMB: '0', percentage: '0' };
   }
 };
 
 /**
  * Get total post count
- * @returns {number} Number of posts
+ * @returns {Promise<number>} Number of posts
  */
-export const getPostCount = () => {
-  return getPosts().length;
+export const getPostCount = async () => {
+  try {
+    const posts = await getPosts();
+    return posts.length;
+  } catch (error) {
+    return 0;
+  }
 };

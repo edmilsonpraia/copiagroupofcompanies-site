@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   FileText,
@@ -14,9 +14,23 @@ import { useLanguage } from '../../context/LanguageContext';
 
 const AdminDashboard = () => {
   const { t, language } = useLanguage();
-  const postCount = getPostCount();
-  const storageInfo = getStorageInfo();
-  const posts = getPosts();
+  const [postCount, setPostCount] = useState(0);
+  const [storageInfo, setStorageInfo] = useState({ usedMB: '0', percentage: '0' });
+  const [posts, setPosts] = useState([]);
+
+  // Load data
+  useEffect(() => {
+    const loadData = async () => {
+      const count = await getPostCount();
+      const storage = await getStorageInfo();
+      const loadedPosts = await getPosts();
+
+      setPostCount(count);
+      setStorageInfo(storage);
+      setPosts(loadedPosts);
+    };
+    loadData();
+  }, []);
 
   // Calculate media stats
   const totalImages = posts.reduce((acc, post) => {

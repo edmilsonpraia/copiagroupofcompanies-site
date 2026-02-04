@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Filter, Calendar, ArrowRight, ArrowLeft, Clock, Tag, BellRing, Eye, MessageCircle, BookOpen, TrendingUp, ChevronRight, Newspaper, Play, Share2, Bookmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 import Barragem from '../assets/Barragem/DJI_0212.jpg';
 import MineaImg from "../assets/MINEA/CAPA 11º CONSELHO CONSULTIVO.jpg"                                                                                                                                                                                                                                                                                                                                                                                          
@@ -8,6 +9,7 @@ import sustentability from '../assets/pen-4969580_1920.jpg'
 
 const News = () => {
     const navigate = useNavigate();
+    const { t } = useLanguage();
     const [currentPage, setCurrentPage] = useState(1);
     const [activeFilter, setActiveFilter] = useState('all');
     const [isLoading, setIsLoading] = useState(true);
@@ -31,76 +33,27 @@ const News = () => {
     }, []);
 
     const categories = [
-        { id: 'all', name: 'Todas', icon: <Eye className="w-4 h-4" />, color: 'from-gray-600 to-gray-800' },
-        { id: 'projects', name: 'Projectos', icon: <BookOpen className="w-4 h-4" />, color: 'from-blue-600 to-blue-800' },
-        { id: 'company', name: 'Empresa', icon: <BellRing className="w-4 h-4" />, color: 'from-green-600 to-green-800' },
-        { id: 'events', name: 'Eventos', icon: <Calendar className="w-4 h-4" />, color: 'from-purple-600 to-purple-800' },
-        { id: 'sustainability', name: 'Sustentabilidade', icon: <Tag className="w-4 h-4" />, color: 'from-emerald-600 to-emerald-800' }
+        { id: 'all', name: t.news.filterAll, icon: <Eye className="w-4 h-4" />, color: 'from-gray-600 to-gray-800' },
+        { id: 'projects', name: t.news.filterProjects, icon: <BookOpen className="w-4 h-4" />, color: 'from-blue-600 to-blue-800' },
+        { id: 'company', name: t.news.filterCompany, icon: <BellRing className="w-4 h-4" />, color: 'from-green-600 to-green-800' },
+        { id: 'events', name: t.news.filterEvents, icon: <Calendar className="w-4 h-4" />, color: 'from-purple-600 to-purple-800' },
+        { id: 'sustainability', name: t.news.filterSustainability, icon: <Tag className="w-4 h-4" />, color: 'from-emerald-600 to-emerald-800' }
     ];
 
-    // Nova notícia em destaque
+    // Featured news with image
     const featuredNews = {
-        id: 1,
-        title: '11º CONSELHO CONSULTIVO DO MINEA',
-        category: 'events',
-        date: '25 Fev 2025',
-        readTime: '6 min',
-        image: MineaImg,
-        excerpt: 'A COPIA Group of Companies participou do 11º Conselho Consultivo do Ministério de Energia e Águas (MINEA), realizado na cidade do Soyo, representando o sector privado angolano que contribui para o desenvolvimento do sector energético nacional.',
-        author: 'COPIA Group',
-        views: '2.1k',
-        isBreaking: true
+        ...t.news.featuredNewsData,
+        image: MineaImg
     };
 
-    // Notícias populares
-    const popularNews = [
-        {
-            id: 8,
-            title: 'Consórcio AIBC lidera fiscalização de Caculo Cabaça',
-            date: '18 Mar 2024',
-            views: '1.2k',
-            category: 'projects'
-        },
-        {
-            id: 9,
-            title: 'Visita Presidencial ao Projecto Caculo Cabaça',
-            date: '10 Mar 2024',
-            views: '857',
-            category: 'events'
-        },
-        {
-            id: 10,
-            title: 'Controle de Qualidade em Campanhas Sísmicas',
-            date: '5 Mar 2024',
-            views: '723',
-            category: 'projects'
-        }
-    ];
+    // Popular news
+    const popularNews = t.news.popularNewsData;
 
-    const news = [
-        {
-            id: 2,
-            title: 'Aproveitamento Hidroelétrico de Caculo Cabaça Avança com Sucesso',
-            category: 'projects',
-            date: '15 Mar 2024',
-            readTime: '5 min',
-            image: Barragem,
-            excerpt: 'O Projecto Caculo Cabaça continua avançando com sucesso. A COPIA Group Companies lidera o consórcio AIBC de fiscalização desta que será uma das maiores centrais hidroelétricas de Angola, com 2.172 MW de capacidade instalada.',
-            author: 'Equipa Técnica',
-            views: '3.2k'
-        },
-        {
-            id: 3,
-            title: 'Pacto de Estabilidade para o Setor Energético',
-            category: 'projects',
-            date: '10 Mar 2024',
-            readTime: '4 min',
-            image: sustentability,
-            excerpt: 'COPIA Group testemunhou com o Ministro das Energias e Águas a assinatura de acordo de pacto de estabilidade, fortalecendo o compromisso com o desenvolvimento do setor energético nacional.',
-            author: 'Redação CGC',
-            views: '1.8k'
-        },
-    ];
+    // News articles with images
+    const news = t.news.newsData.map((article, index) => ({
+        ...article,
+        image: [Barragem, sustentability][index]
+    }));
 
     // Filtering news
     const filteredNews = activeFilter === 'all'
@@ -171,18 +124,18 @@ const News = () => {
                 <div className="relative z-10 text-center max-w-5xl mx-auto px-6">
                     <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full text-white/90 text-sm font-medium mb-8 border border-white/20">
                         <div className="w-2 h-2 bg-[#dc9859] rounded-full animate-pulse"></div>
-                        Centro de Notícias COPIA
+                        {t.news.newsCenter}
                     </div>
                     
                     <h1 className="text-6xl md:text-8xl font-black text-white mb-6 leading-none tracking-tight">
-                        Notícias &
+                        {t.news.title} &
                         <span className="block text-transparent bg-gradient-to-r from-[#dc9859] via-[#f4c890] to-[#dc9859] bg-clip-text">
-                            Atualizações
+                            {t.news.subtitle}
                         </span>
                     </h1>
-                    
+
                     <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-12 leading-relaxed">
-                        Mantenha-se informado sobre os projectos que estão transformando o futuro energético de Angola
+                        {t.news.heroDescription}
                     </p>
 
                     
@@ -219,7 +172,7 @@ const News = () => {
                         
                         <div className="hidden md:flex items-center gap-3 text-sm text-gray-500">
                             <Newspaper className="w-4 h-4" />
-                            <span className="font-medium">{filteredNews.length} artigos</span>
+                            <span className="font-medium">{filteredNews.length} {t.news.articles}</span>
                         </div>
                     </div>
                 </div>
@@ -249,7 +202,7 @@ const News = () => {
                                     {featuredNews.isBreaking && (
                                         <div className="absolute top-6 left-6 flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-full text-sm font-bold">
                                             <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                                            BREAKING
+                                            {t.news.breaking}
                                         </div>
                                     )}
                                     
@@ -275,11 +228,11 @@ const News = () => {
                                         </span>
                                         <span className="flex items-center gap-2">
                                             <Clock className="w-4 h-4" />
-                                            {featuredNews.readTime} leitura
+                                            {featuredNews.readTime} {t.news.readTime}
                                         </span>
                                         <span className="flex items-center gap-2">
                                             <Eye className="w-4 h-4" />
-                                            {featuredNews.views} visualizações
+                                            {featuredNews.views} {t.news.views}
                                         </span>
                                     </div>
 
@@ -296,7 +249,7 @@ const News = () => {
                                     {/* CTA */}
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-3 text-[#dc9859] font-bold group-hover:gap-4 transition-all">
-                                            Ler artigo completo
+                                            {t.news.readFullArticle}
                                             <ArrowRight className="w-5 h-5" />
                                         </div>
                                         
@@ -318,14 +271,14 @@ const News = () => {
                             <div className="flex items-center justify-between mb-8">
                                 <div>
                                     <h3 className="text-2xl font-black text-gray-900">
-                                        {activeFilter === 'all' ? 'Últimas Notícias' : `Categoria: ${categories.find(c => c.id === activeFilter)?.name}`}
+                                        {activeFilter === 'all' ? t.news.latestNewsSection : `${t.news.category}: ${categories.find(c => c.id === activeFilter)?.name}`}
                                     </h3>
-                                    <p className="text-gray-600 mt-1">Descubra as novidades mais recentes</p>
+                                    <p className="text-gray-600 mt-1">{t.news.discoverLatest}</p>
                                 </div>
                                 
                                 {searchQuery && (
                                     <div className="text-sm text-gray-500">
-                                        Resultados para "<span className="font-semibold">{searchQuery}</span>"
+                                        {t.news.searchResultsFor} "<span className="font-semibold">{searchQuery}</span>"
                                     </div>
                                 )}
                             </div>
@@ -363,7 +316,7 @@ const News = () => {
                                                         </span>
                                                         <span className="flex items-center gap-1">
                                                             <Clock className="w-3 h-3" />
-                                                            {article.readTime} leitura
+                                                            {article.readTime} {t.news.readTime}
                                                         </span>
                                                         <span className="flex items-center gap-1">
                                                             <Eye className="w-3 h-3" />
@@ -380,7 +333,7 @@ const News = () => {
                                                     </p>
 
                                                     <div className="flex items-center gap-2 text-[#dc9859] font-semibold text-sm group-hover:gap-3 transition-all">
-                                                        Continuar lendo
+                                                        {t.news.continueReading}
                                                         <ArrowRight className="w-4 h-4" />
                                                     </div>
                                                 </div>
@@ -392,8 +345,8 @@ const News = () => {
                                         <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                             <Search className="w-8 h-8 text-gray-400" />
                                         </div>
-                                        <h3 className="text-xl font-semibold text-gray-900 mb-2">Nenhum resultado encontrado</h3>
-                                        <p className="text-gray-600">Tente ajustar sua busca ou filtros</p>
+                                        <h3 className="text-xl font-semibold text-gray-900 mb-2">{t.news.noResults}</h3>
+                                        <p className="text-gray-600">{t.news.adjustSearch}</p>
                                     </div>
                                 )}
                             </div>
@@ -447,23 +400,23 @@ const News = () => {
                                         <BellRing className="w-6 h-6" />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-lg">Newsletter</h4>
-                                        <p className="text-white/80 text-sm">Receba actualizações</p>
+                                        <h4 className="font-bold text-lg">{t.news.newsletter}</h4>
+                                        <p className="text-white/80 text-sm">{t.news.receiveUpdates}</p>
                                     </div>
                                 </div>
                                 
                                 <p className="text-white/90 text-sm mb-6 leading-relaxed">
-                                    Mantenha-se informado com as últimas novidades da COPIA Group
+                                    {t.news.subscribeDescription}
                                 </p>
                                 
                                 <div className="space-y-3">
                                     <input
                                         type="email"
-                                        placeholder="seu@email.com"
+                                        placeholder={t.news.emailPlaceholder}
                                         className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50"
                                     />
                                     <button className="w-full bg-white text-[#673d1d] font-semibold py-3 rounded-xl hover:bg-gray-100 transition-colors">
-                                        Inscrever-se
+                                        {t.footer.subscribe}
                                     </button>
                                 </div>
                             </div>
@@ -473,7 +426,7 @@ const News = () => {
                         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                             <h4 className="font-bold text-lg mb-6 flex items-center gap-2">
                                 <TrendingUp className="w-5 h-5 text-[#dc9859]" />
-                                Mais Populares
+                                {t.news.mostPopular}
                             </h4>
                             
                             <div className="space-y-4">
@@ -502,7 +455,7 @@ const News = () => {
 
                         {/* Categories */}
                         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                            <h4 className="font-bold text-lg mb-6">Categorias</h4>
+                            <h4 className="font-bold text-lg mb-6">{t.news.categories}</h4>
                             
                             <div className="space-y-2">
                                 {categories.filter(cat => cat.id !== 'all').map((category) => (
@@ -538,7 +491,7 @@ const News = () => {
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-gray-900">COPIA Group</h4>
-                                    <p className="text-sm text-gray-500">Empresa</p>
+                                    <p className="text-sm text-gray-500">{t.news.companyLabel}</p>
                                 </div>
                             </div>
                             
@@ -552,7 +505,7 @@ const News = () => {
                                     onClick={() => handleNavigateToPage("/about")}
                                     className="text-[#dc9859] font-medium hover:underline"
                                 >
-                                    Saiba mais
+                                    {t.common.learnMore}
                                 </button>
                             </div>
                         </div>
@@ -567,10 +520,10 @@ const News = () => {
                 
                 <div className="relative z-10 max-w-4xl mx-auto text-center px-6">
                     <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
-                        Let's embrace the future together
+                        {t.news.ctaTitle}
                     </h2>
                     <p className="text-xl text-white/90 mb-10 leading-relaxed">
-                        Acompanhe nossos projectos que estão transformando o cenário energético de Angola
+                        {t.news.ctaDescription}
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -578,13 +531,13 @@ const News = () => {
                             onClick={() => handleNavigateToPage("/contact")}
                             className="px-8 py-4 bg-white text-[#673d1d] font-bold rounded-xl hover:bg-gray-100 transition-all hover:scale-105"
                         >
-                            Entre em Contacto
+                            {t.projects.contactUs}
                         </button>
                         <button
                             onClick={() => handleNavigateToPage("/projects")}
                             className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-all hover:scale-105"
                         >
-                            Nossos Projectos
+                            {t.news.ourProjects}
                         </button>
                     </div>
                 </div>

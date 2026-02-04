@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Leaf, Droplet, Sun, Wind, ArrowRight, CheckCircle, Globe, Mountain, ChevronRight, Camera, CloudRain, Zap, Building2, Award, Eye } from 'lucide-react';
+import { Leaf, Droplet, ArrowRight, CheckCircle, Zap, Award } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { useNavigate } from 'react-router-dom';
 import sustentability from '../assets/pen-4969580_1920.jpg'
 import Barragem from '../assets/Barragem/DJI_0212.jpg'
 import topografia from "../assets/CGC/766400652.jpg"
@@ -77,52 +79,54 @@ const AnimatedSection = ({ children, className = "", delay = 0, animation = "fad
 };
 
 const Sustainability = () => {
+    const { t } = useLanguage();
+    const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(true);
-    
+
     // Simulação de carregamento
     useEffect(() => {
         setTimeout(() => {
             setIsLoading(false);
         }, 1000);
     }, []);
-    
+
     const environmentalCommitments = [
         {
-            title: 'Energia Renovável Hidroelétrica',
-            description: 'Compromisso com a geração de energia limpa através do Aproveitamento Hidroelétrico de Caculo Cabaça, contribuindo para a matriz energética sustentável de Angola.',
+            title: t.sustainability.commitment1Title,
+            description: t.sustainability.commitment1Desc,
             icon: Zap,
             color: 'from-blue-500 to-cyan-600',
             details: [
-                '2.172 Megawatts de capacidade instalada',
-                'Redução da dependência de combustíveis fósseis',
-                'Energia limpa para desenvolvimento nacional',
-                'Tecnologia de ponta em energia renovável'
+                t.sustainability.commitment1Detail1,
+                t.sustainability.commitment1Detail2,
+                t.sustainability.commitment1Detail3,
+                t.sustainability.commitment1Detail4
             ],
             image: {Barragem}
         },
         {
-            title: 'Fiscalização Responsável',
-            description: 'Supervisão técnica especializada que garante a qualidade e conformidade ambiental em grandes projectos de infraestrutura.',
+            title: t.sustainability.commitment2Title,
+            description: t.sustainability.commitment2Desc,
             icon: CheckCircle,
             color: 'from-emerald-500 to-green-600',
             details: [
-                'Controle de qualidade rigoroso',
-                'Conformidade com normas ambientais',
-                'Supervisão de práticas sustentáveis',
-                'Parcerias internacionais especializadas'
+                t.sustainability.commitment2Detail1,
+                t.sustainability.commitment2Detail2,
+                t.sustainability.commitment2Detail3,
+                t.sustainability.commitment2Detail4
             ],
             image: sustentability
         },
         {
-            title: 'Gestão Ambiental Integrada',
-            description: 'Implementação de práticas ambientais responsáveis em todos os projectos, desde o planejamento até a execução.',
+            title: t.sustainability.commitment3Title,
+            description: t.sustainability.commitment3Desc,
             icon: Leaf,
             color: 'from-amber-500 to-yellow-400',
             details: [
-                'Monitoramento ambiental contínuo',
-                'Gestão sustentável de recursos',
-                'Preservação de ecossistemas locais',
-                'Práticas de construção verde'
+                t.sustainability.commitment3Detail1,
+                t.sustainability.commitment3Detail2,
+                t.sustainability.commitment3Detail3,
+                t.sustainability.commitment3Detail4
             ],
             image: sustentability
         }
@@ -130,14 +134,14 @@ const Sustainability = () => {
 
     const projectHighlights = [
         {
-            title: 'Aproveitamento Hidroelétrico de Caculo Cabaça',
-            description: 'O maior projectos de energia renovável em fiscalização pela COPIA GROUP',
+            title: t.sustainability.projectTitle,
+            description: t.sustainability.projectDescription,
             points: [
-                'Terceiro escalão da cascata do rio Kwanza',
-                'Altura da barragem: 130 metros',
-                '440 milhões de metros cúbicos de água',
-                'Localizado 19KM a jusante de Laúca',
-                'Conclusão prevista para 2027'
+                t.sustainability.projectPoint1,
+                t.sustainability.projectPoint2,
+                t.sustainability.projectPoint3,
+                t.sustainability.projectPoint4,
+                t.sustainability.projectPoint5
             ],
             image: Barragem
         }
@@ -146,15 +150,15 @@ const Sustainability = () => {
     // Galeria de serviços sustentáveis
     const sustainableServices = [
         {
-            title: 'Controle de Qualidade Sísmico',
-            description: 'Supervisão técnica em campanhas sísmicas terrestres com foco ambiental',
-            category: 'Geociências',
+            title: t.sustainability.service1Title,
+            description: t.sustainability.service1Desc,
+            category: t.sustainability.service1Category,
             image: onShore
         },
         {
-            title: 'Topografia de Precisão',
-            description: 'Levantamentos topográficos com tecnologia GNSS de baixo impacto',
-            category: 'Tecnologia',
+            title: t.sustainability.service2Title,
+            description: t.sustainability.service2Desc,
+            category: t.sustainability.service2Category,
             image: topografia
         },
     ];
@@ -194,37 +198,36 @@ const Sustainability = () => {
                         <div className="max-w-3xl">
                             <AnimatedSection animation="fadeInUp" delay={0.2}>
                                 <div className="inline-block px-4 py-2 bg-[#dc9859]/90 text-white text-sm font-medium rounded-full mb-3 backdrop-blur-sm">
-                                    Responsabilidade Ambiental
+                                    {t.sustainability.badge}
                                 </div>
                             </AnimatedSection>
                             <AnimatedSection animation="fadeInUp" delay={0.4}>
                                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                                    Compromisso com a <span className="text-[#dc9859]">Sustentabilidade</span>
+                                    {t.sustainability.heroTitle} <span className="text-[#dc9859]">{t.sustainability.heroTitleHighlight}</span>
                                 </h1>
                             </AnimatedSection>
                             <AnimatedSection animation="fadeInUp" delay={0.6}>
                                 <p className="text-lg text-gray-200 max-w-2xl mb-6">
-                                    A COPIA GROUP OF COMPANIES abraça práticas sustentáveis em todos os projectos, 
-                                    promovendo desenvolvimento responsável e preservação ambiental em Angola.
+                                    {t.sustainability.heroDescription}
                                 </p>
                             </AnimatedSection>
                             <AnimatedSection animation="fadeInUp" delay={0.8}>
                                 <div className="flex flex-wrap gap-4">
-                                    <button 
+                                    <button
                                         onClick={() => {
                                             const commitmentSection = document.getElementById('commitment-section');
                                             commitmentSection.scrollIntoView({ behavior: 'smooth' });
                                         }}
                                         className="px-6 py-3 bg-[#dc9859] text-white rounded-lg hover:bg-[#b37a47] transition-colors flex items-center gap-2 group"
                                     >
-                                        <span>Nossas Iniciativas</span>
+                                        <span>{t.sustainability.ourInitiatives}</span>
                                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </button>
-                                    <button 
+                                    <button
                                         onClick={() => navigate("/projects")}
                                         className="px-6 py-3 bg-transparent border-2 border-white text-white rounded-lg hover:bg-white/10 transition-colors"
                                     >
-                                        Ver Projectos
+                                        {t.sustainability.viewProjects}
                                     </button>
                                 </div>
                             </AnimatedSection>
@@ -241,43 +244,43 @@ const Sustainability = () => {
             <section className="bg-white border-b border-gray-200 py-16">
                 <div className="container mx-auto px-4 md:px-8">
                     <AnimatedSection animation="fadeInUp" className="text-center mb-12">
-                        <h2 className="text-3xl font-bold text-gray-900 mb-4">Impacto Sustentável</h2>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.sustainability.impactTitle}</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">
-                            Números que demonstram nosso compromisso com o desenvolvimento sustentável de Angola
+                            {t.sustainability.impactDescription}
                         </p>
                     </AnimatedSection>
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                         <AnimatedSection animation="scaleIn" delay={0.1} className="text-center p-6 hover:shadow-xl transition-all rounded-xl group">
                             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#dc9859]/10 text-[#dc9859] mb-4 group-hover:bg-[#dc9859]/20 transition-colors">
                                 <Zap className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">2.172</h3>
-                            <p className="text-gray-600">MW de Energia Limpa</p>
+                            <p className="text-gray-600">{t.sustainability.cleanEnergyMW}</p>
                         </AnimatedSection>
-                        
+
                         <AnimatedSection animation="scaleIn" delay={0.2} className="text-center p-6 hover:shadow-xl transition-all rounded-xl group">
                             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#dc9859]/10 text-[#dc9859] mb-4 group-hover:bg-[#dc9859]/20 transition-colors">
                                 <CheckCircle className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">100%</h3>
-                            <p className="text-gray-600">Conformidade Ambiental</p>
+                            <p className="text-gray-600">{t.sustainability.environmentalCompliance}</p>
                         </AnimatedSection>
-                        
+
                         <AnimatedSection animation="scaleIn" delay={0.3} className="text-center p-6 hover:shadow-xl transition-all rounded-xl group">
                             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#dc9859]/10 text-[#dc9859] mb-4 group-hover:bg-[#dc9859]/20 transition-colors">
                                 <Droplet className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">440M</h3>
-                            <p className="text-gray-600">m³ de Gestão Hídrica</p>
+                            <p className="text-gray-600">{t.sustainability.waterManagement}</p>
                         </AnimatedSection>
-                        
+
                         <AnimatedSection animation="scaleIn" delay={0.4} className="text-center p-6 hover:shadow-xl transition-all rounded-xl group">
                             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#dc9859]/10 text-[#dc9859] mb-4 group-hover:bg-[#dc9859]/20 transition-colors">
                                 <Award className="h-8 w-8" />
                             </div>
                             <h3 className="text-4xl font-bold text-gray-900 mb-2">2027</h3>
-                            <p className="text-gray-600">Meta de Conclusão</p>
+                            <p className="text-gray-600">{t.sustainability.completionGoal}</p>
                         </AnimatedSection>
                     </div>
                 </div>
@@ -305,15 +308,13 @@ const Sustainability = () => {
                             <AnimatedSection animation="fadeInRight" className="order-1 md:order-2">
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                    <h2 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">Projecto Estratégico</h2>
+                                    <h2 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">{t.sustainability.strategicProject}</h2>
                                 </div>
                                 <h2 className="text-3xl font-bold text-gray-900 mb-6">{project.title}</h2>
                                 <p className="text-lg text-gray-700 mb-6">{project.description}</p>
                                 <div className="p-6 bg-gray-50 rounded-xl border border-gray-100 mb-6">
                                     <p className="text-gray-700 italic">
-                                        "O Aproveitamento Hidroelétrico de Caculo Cabaça representa nosso compromisso 
-                                        com o desenvolvimento sustentável de Angola, sendo supervisionado pelo consórcio AIBC 
-                                        liderado pela COPIA GROUP OF COMPANIES."
+                                        "{t.sustainability.projectQuote}"
                                     </p>
                                 </div>
                                 <ul className="space-y-4">
@@ -342,13 +343,12 @@ const Sustainability = () => {
                     <AnimatedSection animation="fadeInUp" className="text-center mb-16">
                         <div className="inline-flex items-center justify-center gap-2 px-4 py-1 bg-[#dc9859]/10 rounded-full mb-4">
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
-                            <span className="text-sm font-medium text-[#dc9859]">Sustentabilidade em Ação</span>
+                            <span className="text-sm font-medium text-[#dc9859]">{t.sustainability.sustainabilityInAction}</span>
                             <div className="w-2 h-2 rounded-full bg-[#dc9859]"></div>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4">Nossos Compromissos Ambientais</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.sustainability.commitmentsTitle}</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">
-                            Iniciativas e práticas que demonstram nossa dedicação à preservação ambiental 
-                            e ao desenvolvimento sustentável
+                            {t.sustainability.commitmentsDescription}
                         </p>
                     </AnimatedSection>
                     
@@ -387,21 +387,21 @@ const Sustainability = () => {
                         <AnimatedSection animation="fadeInLeft">
                             <div className="flex items-center gap-2 mb-4">
                                 <div className="w-8 h-1 bg-[#dc9859] rounded-full"></div>
-                                <h2 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">Serviços</h2>
+                                <h2 className="text-sm font-semibold text-[#dc9859] uppercase tracking-wider">{t.sustainability.servicesLabel}</h2>
                             </div>
                             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                                Práticas Sustentáveis
+                                {t.sustainability.servicesTitle}
                             </h2>
                             <p className="text-gray-600 max-w-2xl">
-                                Nossos serviços especializados aplicando práticas ambientalmente responsáveis
+                                {t.sustainability.servicesDescription}
                             </p>
                         </AnimatedSection>
                         <AnimatedSection animation="fadeInRight">
-                            <button 
-                                onClick={() => navigate("/services")} 
+                            <button
+                                onClick={() => navigate("/services")}
                                 className="mt-4 md:mt-0 inline-flex items-center gap-2 text-[#dc9859] font-semibold group hover:text-[#b37a47] transition-colors"
                             >
-                                Ver Todos os Serviços
+                                {t.sustainability.viewAllServices}
                                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </button>
                         </AnimatedSection>
@@ -456,27 +456,26 @@ const Sustainability = () => {
                 <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
                     <AnimatedSection animation="fadeInUp" className="max-w-3xl mx-auto">
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                            Let's embrace the future together
+                            {t.sustainability.ctaTitle}
                         </h2>
                         <p className="text-xl text-white/90 mb-10 leading-relaxed">
-                            Junte-se à COPIA GROUP OF COMPANIES na construção de um futuro sustentável 
-                            para Angola através de práticas ambientalmente responsáveis.
+                            {t.sustainability.ctaDescription}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <button 
-                                onClick={() => navigate("/contact")} 
+                            <button
+                                onClick={() => navigate("/contact")}
                                 className="px-8 py-4 bg-white text-[#673d1d] font-semibold rounded-lg hover:bg-gray-100 transition-colors group"
                             >
                                 <span className="flex items-center justify-center gap-2">
-                                    Entre em Contacto
+                                    {t.sustainability.contactButton}
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </span>
                             </button>
-                            <button 
+                            <button
                                 onClick={() => navigate("/projects")}
                                 className="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-colors"
                             >
-                                Conheça Nossos Projectos
+                                {t.sustainability.projectsButton}
                             </button>
                         </div>
                     </AnimatedSection>

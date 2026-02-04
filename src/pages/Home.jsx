@@ -148,21 +148,21 @@ const Home = () => {
     const heroSlides = [
         {
             image: carousel2,
-            title: "Let's embrace the future together",
-            subtitle: "COPIA GROUP OF COMPANIES, S.A",
-            description: "Grupo empresarial de direito angolano, fundado em 2015, consolidado como referência nacional em fiscalização de obras civis e tecnologias de construção."
+            title: t.home.heroSlides.slide1.title,
+            subtitle: t.home.heroSlides.slide1.subtitle,
+            description: t.home.heroSlides.slide1.description
         },
         {
             image: carousel1,
-            title: "Aproveitamento Hidroelétrico de Caculo Cabaça",
-            subtitle: "2.172 MW DE CAPACIDADE INSTALADA",
-            description: "Liderando o consórcio de fiscalização da maior obra de construção civil em curso no país, garantindo qualidade e conformidade técnica."
+            title: t.home.heroSlides.slide2.title,
+            subtitle: t.home.heroSlides.slide2.subtitle,
+            description: t.home.heroSlides.slide2.description
         },
         {
             image: carousel4,
-            title: "Excelência em Fiscalização",
-            subtitle: "AIBC CONSORTIUM",
-            description: "Consórcio composto por quatro empresas especializadas, supervisionando obras de grande dimensão com rigor técnico e segurança."
+            title: t.home.heroSlides.slide3.title,
+            subtitle: t.home.heroSlides.slide3.subtitle,
+            description: t.home.heroSlides.slide3.description
         }
     ];
 
@@ -513,7 +513,7 @@ const Home = () => {
                                         </div>
                                         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
                                             {slide.title.split(' ').map((word, i) => 
-                                                word === 'future' ? (
+                                                (word === 'future' || word === 'futuro') ? (
                                                     <span key={i} className="text-[#dc9859]">{word} </span>
                                                 ) : (
                                                     <span key={i}>{word} </span>
@@ -705,7 +705,7 @@ const Home = () => {
                                                 <CheckCircle className="w-5 h-5 text-green-600" />
                                             </div>
                                             <div>
-                                                <p className="font-semibold text-gray-900">Certificado</p>
+                                                <p className="font-semibold text-gray-900">{t.home.certified}</p>
                                                 <p className="text-sm text-gray-600">ISO 9001:2015</p>
                                             </div>
                                         </div>
@@ -717,8 +717,8 @@ const Home = () => {
                                                 <Award className="w-5 h-5 text-[#dc9859]" />
                                             </div>
                                             <div>
-                                                <p className="font-semibold text-gray-900">Excelência</p>
-                                                <p className="text-sm text-gray-600">Reconhecida</p>
+                                                <p className="font-semibold text-gray-900">{t.about.excellence}</p>
+                                                <p className="text-sm text-gray-600">{t.home.recognized}</p>
                                             </div>
                                         </div>
                                     </div>

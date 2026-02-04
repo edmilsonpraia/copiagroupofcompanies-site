@@ -11,6 +11,7 @@ import {
   Search
 } from 'lucide-react';
 import { getPosts, deletePost } from '../../utils/postsStorage';
+import { getAllPostImages } from '../../utils/markdownParser';
 import { useLanguage } from '../../context/LanguageContext';
 
 const ManagePosts = () => {
@@ -22,7 +23,11 @@ const ManagePosts = () => {
 
   // Load posts
   useEffect(() => {
-    setPosts(getPosts());
+    const loadPosts = async () => {
+      const loadedPosts = await getPosts();
+      setPosts(loadedPosts);
+    };
+    loadPosts();
   }, []);
 
   // Filter posts by search term
@@ -36,13 +41,16 @@ const ManagePosts = () => {
 
     setIsDeleting(true);
 
-    // Small delay for UX
-    setTimeout(() => {
-      deletePost(deleteModal.post.id);
-      setPosts(getPosts());
+    try {
+      await deletePost(deleteModal.post.id);
+      const updatedPosts = await getPosts();
+      setPosts(updatedPosts);
       setDeleteModal({ open: false, post: null });
+    } catch (error) {
+      console.error('Error deleting post:', error);
+    } finally {
       setIsDeleting(false);
-    }, 500);
+    }
   };
 
   // Format date
@@ -94,21 +102,30 @@ const ManagePosts = () => {
                 <div className="flex items-start gap-4">
                   {/* Thumbnail */}
                   <div className="flex-shrink-0">
-                    {post.media?.images?.[0] ? (
-                      <img
-                        src={post.media.images[0].data}
-                        alt=""
-                        className="w-20 h-20 rounded-lg object-cover"
-                      />
-                    ) : post.media?.video ? (
-                      <div className="w-20 h-20 rounded-lg bg-purple-100 flex items-center justify-center">
-                        <Video className="w-8 h-8 text-purple-500" />
-                      </div>
-                    ) : (
-                      <div className="w-20 h-20 rounded-lg bg-gray-100 flex items-center justify-center">
-                        <FileText className="w-8 h-8 text-gray-400" />
-                      </div>
-                    )}
+                    {(() => {
+                      const postImages = getAllPostImages(post);
+                      if (postImages.length > 0) {
+                        return (
+                          <img
+                            src={postImages[0].data}
+                            alt=""
+                            className="w-20 h-20 rounded-lg object-cover"
+                          />
+                        );
+                      }
+                      if (post.media?.video || post.contentBlocks?.some(b => b.type === 'video')) {
+                        return (
+                          <div className="w-20 h-20 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <Video className="w-8 h-8 text-purple-500" />
+                          </div>
+                        );
+                      }
+                      return (
+                        <div className="w-20 h-20 rounded-lg bg-gray-100 flex items-center justify-center">
+                          <FileText className="w-8 h-8 text-gray-400" />
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {/* Content */}
@@ -121,12 +138,15 @@ const ManagePosts = () => {
                     <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
                       <span>{formatDate(post.createdAt)}</span>
 
-                      {post.media?.images?.length > 0 && (
-                        <span className="flex items-center gap-1">
-                          <Image className="w-4 h-4" />
-                          {post.media.images.length} {post.media.images.length === 1 ? t.admin.image : t.feed.photos}
-                        </span>
-                      )}
+                      {(() => {
+                        const imgCount = getAllPostImages(post).length;
+                        return imgCount > 0 ? (
+                          <span className="flex items-center gap-1">
+                            <Image className="w-4 h-4" />
+                            {imgCount} {imgCount === 1 ? t.admin.image : t.feed.photos}
+                          </span>
+                        ) : null;
+                      })()}
 
                       {post.media?.video && (
                         <span className="flex items-center gap-1">
